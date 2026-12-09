@@ -2,6 +2,29 @@
 
 本项目遵循 [语义化版本 (Semantic Versioning)](https://semver.org/lang/zh-CN/)。
 
+## [0.2.3] - 2026-12-09
+
+基于真实运行中 QQNT Chromium CDP 调试体检与浅色模式/设置页实机反馈，完成一轮全面视觉与交互精修。
+
+### 修复与优化
+
+- **修复主窗口与独立聊天窗顶栏穿透与外框圆角**（`main-shell.js`、`chat.js`）：
+  - 提升 `.global-container` 与 `.container-content-view` 优先级，覆盖 QQNT 原生 `[is-simple-theme="true"][q-theme="dark"]` 的 `background: unset !important` 及暗色底写死规则，并隐藏 `.dark-mode-overlay` 半透明遮罩；
+  - 去除 Windows 11 下 `.container-content` 残留的 `8px 8px 5px 5px` 外框圆角，统一 `.topbar` 昵称、签名、天气小组件与分隔线在亮暗双模式下的对比度并去圆角。
+- **修复聊天纯图片气泡 `12px` 圆角裁剪与发送区细节**（`chat.js`、`interactions.js`）：
+  - 为 `PLAIN_BUBBLE_EXCLUSIONS` 补充 `.msg-content-container` 自身类排除（`.mix-message__container--pic` / `--lottie-face` / `--market-face` / `--struct-markdown`），移除纯图/表情容器自带 `12px` 圆角裁剪；
+  - 去除 `.send` / `.send--disabled` 残留 `2px` 圆角，修正禁用态下拉箭头图标与分割线在浅色模式下的对比度及点击音效区分；风格化 `.msg-text-tail` 尾标并重塑拖拽发送文件遮罩 `.send-mask` 对比度；
+  - 补齐表情回应、Markdown 块、链接卡片、语音气泡、提示条与毛玻璃遮罩层的去圆角与去 `backdrop-filter`。
+- **消除搜索框双层边框与提升灰未读角标对比度**（`tokens.js`、`controls.js`、`main-shell.js`）：
+  - 取消外层 `.q-search` 容器重复边框与内阴影，仅保留在 `.q-search__input`，并将右侧 `.contact-adder-btn` 统一为 `28×28px` 对齐；
+  - 新增 `--oreui-badge-grey-bg: #58585A` 语义令牌，将免打扰灰色未读角标（`.q-badge__grey`）与白字的对比度由 `3.32` 提升至 `7.02`；同步清理侧栏 `.tab-item-mask` / `.tab-item-img-mask`、`.more-h-menu`、`.main-search .search-content` 与 `.pin-collapse-bar`。
+- **彻底修复强制浅色模式暗色泄漏与补齐跨主题 Token**（`tokens.js`、`main-shell.js`、`settings-and-login.js`、`profile-and-contacts.js`）：
+  - 在 `tokens.js` 补全 `--nt_bg_nav_secondary_2_60_2_alpha`、`--nt_bg_bottom_standard_2_50_2_alpha`、`--nt_text_primary_2_60_2_alpha`、`--tag_*`、`--text-*`、`--clovernt-warn-bg` / `--clovernt-error-bg`，并加深浅色 `--feedback_success`（`#215E14`）与 `--oreui-disabled-text`（`#3A3B3D`）；
+  - 压制 QQNT 原生 `[q-theme="dark"]` 对 `.sidebar-nav`、`.setting-tab`、`.default-background` 及 `.buddy-profile` / `.robot-profile` 暗色背景图的穿透。
+- **全面适配「快捷键」设置页与修正设置页 Hero 版本号**（`settings-and-login.js`、`main.js`、`settings-page.js`）：
+  - 将快捷键页（`.shotcut`）中的 `.common-shotcut`、`.more-shortcut-btn`、`.more-shortcuts-section`、`.other-shortcut` 纳入统一 OreUI 卡片与深槽分隔线体系，并重塑键位录入框（`.item-body` / `.item-body-active`）、只读键帽（`.shortcut-display`）、发送键下拉与冲突弹窗；
+  - 修复 `.setting-title.can-hover` 下划线截断与设置页漏网滑块/预览圆角；修正设置页顶部 Hero 卡片版本展示为插件自身版本（不再复用宿主 `ctx.version`）。
+
 ## [0.2.2] - 2026-12-09
 
 ### 修复与优化
