@@ -107,11 +107,11 @@ body .q-button--error:active:not([aria-disabled="true"]):not(:disabled) {
 
 body .q-button[aria-disabled="true"],
 body .q-button:disabled {
-    background-color: #D0D1D4 !important;
-    border-color: #8C8D90 !important;
-    color: #48494A !important;
-    box-shadow: inset 0 -3px #B1B2B5 !important;
-    opacity: 0.85 !important;
+    background-color: var(--oreui-disabled-bg) !important;
+    border-color: var(--oreui-border-inner) !important;
+    color: var(--oreui-disabled-text) !important;
+    box-shadow: inset 0 -3px var(--oreui-disabled-shadow) !important;
+    opacity: 0.9 !important;
 }
 
 /* ==================== OreUI 开关 (.q-switch) ==================== */
@@ -209,8 +209,9 @@ body .q-radio__input {
     border: 2px solid var(--oreui-border-outer) !important;
 }
 
-/* ==================== OreUI 输入框 & 搜索框 (.q-input / .q-search) ==================== */
+/* ==================== OreUI 输入框 & 搜索框 (.q-input / .q-search / .q-textarea) ==================== */
 body .q-input,
+body .q-textarea,
 body .q-search,
 body .q-search__input {
     border-radius: 0 !important;
@@ -221,7 +222,13 @@ body .q-search__input {
     caret-color: var(--oreui-accent-bright);
 }
 
+body .q-input .q-input__inner,
+body .q-textarea .q-textarea__inner {
+    border-radius: 0 !important;
+}
+
 body .q-input:focus-within,
+body .q-textarea:focus-within,
 body .q-search:focus-within {
     border-color: var(--oreui-accent-bright) !important;
 }
@@ -291,6 +298,8 @@ body .q-pulldown-menu-list-item.selected {
 
 /* ==================== OreUI 弹窗 / 浮层 / Toast / Tooltip / Tag ==================== */
 body .q-dialog-main,
+body .q-dialog .q-dialog-main-new,
+body .q-popover,
 body .q-popup,
 body .q-float-card {
     border-radius: 0 !important;
@@ -311,9 +320,9 @@ body .q-popup__header {
 
 body .q-toast-item {
     border-radius: 0 !important;
-    background-color: #1F1F1F !important;
-    color: #FFFFFF !important;
-    border: 2px solid #1E1E1F !important;
+    background-color: var(--oreui-toast-bg) !important;
+    color: var(--oreui-toast-text) !important;
+    border: 2px solid var(--oreui-toast-border) !important;
     box-shadow:
         inset 2px 2px rgba(255, 255, 255, 0.16),
         0 4px 0 rgba(0, 0, 0, 0.4) !important;
@@ -333,9 +342,9 @@ body [class*="clovernt-toast-item"],
 body [class*="clovernt-toast"] > [class*="clovernt-toast"],
 body .clover-toast:not(:has([class*="clover-toast"])) {
     border-radius: 0 !important;
-    background-color: #1F1F1F !important;
-    color: #FFFFFF !important;
-    border: 2px solid #000000 !important;
+    background-color: var(--oreui-toast-bg) !important;
+    color: var(--oreui-toast-text) !important;
+    border: 2px solid var(--oreui-toast-border) !important;
     box-shadow:
         inset 2px 2px rgba(255, 255, 255, 0.16),
         0 4px 0 rgba(0, 0, 0, 0.45) !important;
@@ -346,16 +355,18 @@ body .q-tooltips__content,
 body .q-tooltips-v2,
 body .sidebar-tooltips__content {
     border-radius: 0 !important;
-    background-color: #1F1F1F !important;
-    color: #FFFFFF !important;
-    border: 2px solid #000000 !important;
+    background-color: var(--oreui-toast-bg) !important;
+    color: var(--oreui-toast-text) !important;
+    border: 2px solid var(--oreui-toast-border) !important;
     box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35) !important;
 }
 
 body .q-tag,
 body .q-badge-num,
 body .q-badge-text,
-body .q-tabs-item {
+body .q-tabs-item,
+body .is-normal-style .q-tabs-item span,
+body .q-select-button {
     border-radius: 0 !important;
 }
 
@@ -429,14 +440,14 @@ body .v-scrollbar-track {
 body .v-scrollbar-thumb {
     width: 8px !important;
     border-radius: 0 !important;
-    border: 1px solid #1E1E1F !important;
-    background-color: #D0D1D4 !important;
-    box-shadow: inset 0 -2px #58585A !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    background-color: var(--oreui-scroll-thumb) !important;
+    box-shadow: inset 0 -2px var(--oreui-scroll-thumb-shadow) !important;
     color: transparent !important;
 }
 
 body .v-scrollbar-thumb:hover {
-    background-color: #FFFFFF !important;
+    background-color: var(--oreui-scroll-thumb-hover) !important;
 }
 
 /* 真正的原生滚动条容器：8px 窄轨 + 透明轨道，不强行 display: block 避免空内容或无溢出时常驻占位 */
@@ -465,9 +476,9 @@ body .setting-main .wrapper::-webkit-scrollbar-thumb,
 body .clovernt-panel::-webkit-scrollbar-thumb,
 body .qqstickers::-webkit-scrollbar-thumb {
     border-radius: 0 !important;
-    background-color: #D0D1D4 !important;
-    border: 1px solid #1E1E1F !important;
-    box-shadow: inset 0 -2px #58585A !important;
+    background-color: var(--oreui-scroll-thumb) !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    box-shadow: inset 0 -2px var(--oreui-scroll-thumb-shadow) !important;
 }
 
 body .scrollbar-hover:not(.scroll-view--hide-scrollbar):not(.v-list-area)::-webkit-scrollbar-thumb:hover,
@@ -475,7 +486,7 @@ body .q-scroll-view:not(.scroll-view--hide-scrollbar)::-webkit-scrollbar-thumb:h
 body .setting-main .wrapper::-webkit-scrollbar-thumb:hover,
 body .clovernt-panel::-webkit-scrollbar-thumb:hover,
 body .qqstickers::-webkit-scrollbar-thumb:hover {
-    background-color: #FFFFFF !important;
+    background-color: var(--oreui-scroll-thumb-hover) !important;
 }
 `;
 }

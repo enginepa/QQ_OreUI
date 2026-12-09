@@ -212,6 +212,22 @@ export function registerOreUISettingsPage(configStore, assetManager) {
                             }),
                         }),
                         row({
+                            title: '资料卡、群管理与联系人页',
+                            tip: '适配个人/群资料卡、群公告、群文件以及好友列表与新朋友通知页',
+                            tail: toggle({
+                                checked: cfg.profileAndContactsStyle,
+                                onChange: (profileAndContactsStyle) => void patchAndToast({ profileAndContactsStyle }),
+                            }),
+                        }),
+                        row({
+                            title: '聊天记录、媒体查看器与弹窗',
+                            tip: '统一合并转发记录窗口、图片/视频查看器及业务 q-dialog 弹窗视觉',
+                            tail: toggle({
+                                checked: cfg.mediaAndDialogsStyle,
+                                onChange: (mediaAndDialogsStyle) => void patchAndToast({ mediaAndDialogsStyle }),
+                            }),
+                        }),
+                        row({
                             title: 'QQ 设置与 CloverNT 面板',
                             tip: '使 QQ 设置页和 CloverNT 插件设置面板保持统一 OreUI 卡片风格',
                             tail: toggle({

@@ -174,7 +174,19 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --clovernt-radius-pill: 0px;
     --clovernt-radius-toast: 0px;
     --clovernt-radius-badge: 0px;
-    --clovernt-ok-bg: rgba(60, 133, 39, 0.28);`;
+    --clovernt-ok-bg: rgba(60, 133, 39, 0.28);
+
+    /* 滚轮、禁用态与 Toast 语义变量 (Dark) */
+    --oreui-scroll-thumb: #D0D1D4;
+    --oreui-scroll-thumb-hover: #FFFFFF;
+    --oreui-scroll-thumb-shadow: #58585A;
+    --oreui-disabled-bg: #48494A;
+    --oreui-disabled-shadow: #313233;
+    --oreui-disabled-text: #E6E8EB;
+    --oreui-toast-bg: #1F1F1F;
+    --oreui-toast-text: #FFFFFF;
+    --oreui-toast-border: #000000;
+    --oreui-link-text: ${accent.bright};`;
     }
 
     return `
@@ -187,22 +199,22 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --oreui-bg-chat: #ECEEF0;
     --oreui-bg-panel: #E6E8EB;
     --oreui-bg-card: #F4F6F9;
-    --oreui-bg-elevated: #F4F6F9;
+    --oreui-bg-elevated: #FFFFFF;
     --oreui-bg-hover: #D0D1D4;
     --oreui-bg-active: #FFFFFF;
     --oreui-bg-pressed: #B1B2B5;
     --oreui-bg-input: #FFFFFF;
 
     --oreui-text-primary: #1E1E1F;
-    --oreui-text-secondary: #313233;
-    --oreui-text-muted: #58585A;
+    --oreui-text-secondary: #2B2C2D;
+    --oreui-text-muted: #48494A;
     --oreui-icon-primary: #1E1E1F;
     --oreui-icon-secondary: #48494A;
 
     --oreui-border-outer: #1E1E1F;
     --oreui-border-inner: #8C8D90;
     --oreui-divider: #B1B2B5;
-    --oreui-divider-highlight: rgba(255, 255, 255, 0.85);
+    --oreui-divider-highlight: rgba(255, 255, 255, 0.90);
     --oreui-bevel-top: rgba(255, 255, 255, 0.85);
     --oreui-bevel-bottom: #8C8D90;
     --oreui-specular-tl: rgba(255, 255, 255, 0.78);
@@ -247,16 +259,16 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --bg_press: #B1B2B5;
 
     --fill_light_primary: #F4F6F9;
-    --fill_light_secondary: #E6E8EB;
+    --fill_light_secondary: #F4F6F9;
     --fill_standard_primary: #8C8D90;
     --fill_standard_secondary: rgba(30, 30, 31, 0.06);
 
     --text_primary: #1E1E1F;
-    --text_primary_light: #48494A;
-    --text_secondary: #48494A;
-    --text_secondary_01: #58585A;
-    --text_secondary_02: #8C8D90;
-    --text_tertiary: #8C8D90;
+    --text_primary_light: #313233;
+    --text_secondary: #313233;
+    --text_secondary_01: #48494A;
+    --text_secondary_02: #58585A;
+    --text_tertiary: #58585A;
     --on_bg_text: #48494A;
     --text_white: #FFFFFF;
     --text_link: #1452CC;
@@ -264,7 +276,7 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --icon_primary: #1E1E1F;
     --icon_secondary: #48494A;
     --icon_secondary_01: #58585A;
-    --icon_tertiary: #8C8D90;
+    --icon_tertiary: #58585A;
     --icon_white: #FFFFFF;
 
     --border_standard: #B1B2B5;
@@ -316,7 +328,19 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --clovernt-radius-pill: 0px;
     --clovernt-radius-toast: 0px;
     --clovernt-radius-badge: 0px;
-    --clovernt-ok-bg: rgba(60, 133, 39, 0.18);`;
+    --clovernt-ok-bg: rgba(60, 133, 39, 0.18);
+
+    /* 滚轮、禁用态与 Toast 语义变量 (Light) */
+    --oreui-scroll-thumb: #8C8D90;
+    --oreui-scroll-thumb-hover: #58585A;
+    --oreui-scroll-thumb-shadow: #48494A;
+    --oreui-disabled-bg: #D0D1D4;
+    --oreui-disabled-shadow: #B1B2B5;
+    --oreui-disabled-text: #58585A;
+    --oreui-toast-bg: #313233;
+    --oreui-toast-text: #FFFFFF;
+    --oreui-toast-border: #1E1E1F;
+    --oreui-link-text: ${accent.hover};`;
 }
 
 /**

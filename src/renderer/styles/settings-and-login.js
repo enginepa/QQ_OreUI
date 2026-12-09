@@ -186,12 +186,8 @@ export function buildSettingsCss(config) {
     flex-direction: column;
     gap: 8px;
     padding: 12px 14px;
-    background: rgba(30, 30, 31, 0.08);
-    border: 2px solid #1E1E1F;
-}
-
-body[q-theme="dark"] .qq-oreui-credits {
-    background: #242425;
+    background: var(--oreui-bg-recess, rgba(30, 30, 31, 0.08));
+    border: 2px solid var(--oreui-border-outer, #1E1E1F);
 }
 
 .qq-oreui-credits__item {
@@ -222,13 +218,9 @@ body[q-theme="dark"] .qq-oreui-credits {
 }
 
 .qq-oreui-credits__link {
-    color: #6CC349;
+    color: var(--oreui-link-text, #3C8527);
     text-decoration: underline;
     cursor: pointer;
-}
-
-body:not([q-theme="dark"]) .qq-oreui-credits__link {
-    color: #2A641C;
 }
 `;
 

@@ -13,6 +13,8 @@ import { createConfigStore } from './renderer/state.js';
 import { buildChatCss } from './renderer/styles/chat.js';
 import { buildControlsCss } from './renderer/styles/controls.js';
 import { buildMainShellCss } from './renderer/styles/main-shell.js';
+import { buildMediaAndDialogsCss } from './renderer/styles/media-and-dialogs.js';
+import { buildProfileAndContactsCss } from './renderer/styles/profile-and-contacts.js';
 import { buildLoginCss, buildSettingsCss } from './renderer/styles/settings-and-login.js';
 import { buildTokensCss } from './renderer/styles/tokens.js';
 
@@ -40,6 +42,14 @@ export default function onLoad() {
         id: 'qq-oreui-chat',
         kinds: ['main', 'chat', 'record'],
     });
+    const styleProfileAndContacts = dom.injectStyle('', {
+        id: 'qq-oreui-profile-contacts',
+        kinds: ['main', 'chat', 'profile', 'other'],
+    });
+    const styleMediaAndDialogs = dom.injectStyle('', {
+        id: 'qq-oreui-media-dialogs',
+        kinds: ['main', 'chat', 'record', 'profile', 'setting', 'other'],
+    });
     const styleSettings = dom.injectStyle('', {
         id: 'qq-oreui-settings',
         kinds: ['setting'],
@@ -56,6 +66,8 @@ export default function onLoad() {
         styleControls.update(buildControlsCss(cfg));
         styleMainShell.update(buildMainShellCss(cfg));
         styleChat.update(buildChatCss(cfg));
+        styleProfileAndContacts.update(buildProfileAndContactsCss(cfg));
+        styleMediaAndDialogs.update(buildMediaAndDialogsCss(cfg));
         styleSettings.update(buildSettingsCss(cfg));
         styleLogin.update(buildLoginCss(cfg));
 
@@ -84,6 +96,8 @@ export default function onLoad() {
         interactions.dispose();
         styleLogin();
         styleSettings();
+        styleMediaAndDialogs();
+        styleProfileAndContacts();
         styleChat();
         styleMainShell();
         styleControls();

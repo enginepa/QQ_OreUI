@@ -2,6 +2,23 @@
 
 本项目遵循 [语义化版本 (Semantic Versioning)](https://semver.org/lang/zh-CN/)。
 
+## [0.2.0] - 2026-12-09
+
+按功能域对 QQNT 客户端样式进行全量类名与规则测绘后的一次性集中扩展，覆盖剩余 4 大界面区域与浅色模式完整适配。
+
+### 新增与优化
+
+- **资料卡、群资料、群公告、群管理与群文件适配**（新增 `profile-and-contacts.js`）：
+  - 统一 `.mini-buddy`、`.mini-group`、`.buddy-profile`、`.qrcode-card`、`.group-qrcode-card`、`.attribute-panel` 等资料与二维码浮窗为方正 OreUI 卡片；
+  - 适配群资料编辑（`.group-info-wrapper`）、群标签与禁言管理（`.tag-page-card` / `.muzzle-setting` / `.table` / `.cascader`）、群公告（`.notice-item` / `.announcement-setting`）与群文件面板（`.file-area-container` / `.clustering-item` / `.forward-ops`）。
+- **好友 / 联系人管理、分组折叠、新朋友与加好友适配**（`profile-and-contacts.js`）：
+  - 改造联系人左栏（`.contact`）、`好友/群聊` 分段切换（`.radio-tab`）、折叠分组头（`.contact-list__collapse-item`）、新朋友/群通知卡片（`.sys-notify-card`）及加好友检索面板（`.search-list-panel` / `.network-panel-content`）。
+- **合并转发/聊天记录窗口 (`record`)、媒体查看器与通用弹窗适配**（新增 `media-and-dialogs.js`）：
+  - 覆盖聊天记录窗口（`.msg-record` / `.record-msg-panel` / `.vc-container` 日历选器）、图片与视频查看器（`.media-viewer` / `.main-area__footer` / `.image-viewer__icon` / `.main-area__view-origin` / OCR 栏 / `.edit-toolbar`），以及导航管理（`.nav-manage-dialog`）、转发选择器（`.selector-dialog`）、发送文件与作业/授权等高频 `q-dialog` 弹窗内部元素。
+- **浅色模式 (Light Mode) 全量自检与语义 Token 重构**：
+  - 将此前残留在 `controls.js`、`chat.js`、`settings-and-login.js` 中的滚动条滑块、禁用态按钮、Toast、致谢边框与链接色抽离为语义 CSS 变量（`--oreui-scroll-thumb*`、`--oreui-disabled-*`、`--oreui-toast-*`、`--oreui-link-text`），并提亮浅色模式次要/提示文字与悬浮层对比度，保证强制亮色或跟随系统浅色均无对比度问题。
+- **新增设置开关**：在 OreUI 设置页「界面模块适配」中新增「资料卡、群管理与联系人页」与「聊天记录、媒体查看器与弹窗」两个独立开关，支持实时开启/关闭与无刷新热重载。
+
 ## [0.1.8] - 2026-12-09
 
 ### 修复与优化

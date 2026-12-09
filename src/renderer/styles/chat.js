@@ -484,9 +484,9 @@ body .chat-input-area .ExEditor-qq-msg-editor::-webkit-scrollbar-track {
 
 body .chat-input-area .ExEditor-qq-msg-editor::-webkit-scrollbar-thumb {
     border-radius: 0 !important;
-    background-color: #D0D1D4 !important;
-    border: 1px solid #1E1E1F !important;
-    box-shadow: inset 0 -2px #58585A !important;
+    background-color: var(--oreui-scroll-thumb) !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    box-shadow: inset 0 -2px var(--oreui-scroll-thumb-shadow) !important;
 }
 
 body .chat-input-area .operation .send-btn-wrap {
@@ -506,9 +506,9 @@ body .chat-input-area .operation .send-btn-wrap {
 }
 
 body .chat-input-area .operation .send-btn-wrap:has(.send--disabled) {
-    background-color: #48494A !important;
+    background-color: var(--oreui-disabled-bg) !important;
     box-shadow:
-        inset 0 -3px #313233,
+        inset 0 -3px var(--oreui-disabled-shadow),
         inset 2px 2px rgba(255, 255, 255, 0.16) !important;
 }
 
@@ -518,7 +518,7 @@ body .chat-input-area .operation .send-btn-wrap .send-setting__wrapper * {
 }
 
 body .chat-input-area .operation .send-btn-wrap:has(.send--disabled) .send-setting__wrapper {
-    color: #E6E8EB !important;
+    color: var(--oreui-disabled-text) !important;
     opacity: 0.9 !important;
 }
 
@@ -539,7 +539,7 @@ body .chat-input-area .operation .send {
 
 body .chat-input-area .operation .send--disabled {
     opacity: 0.92 !important;
-    color: #E6E8EB !important;
+    color: var(--oreui-disabled-text) !important;
     cursor: not-allowed !important;
 }
 
@@ -565,9 +565,9 @@ body .side-panel .scroll-y::-webkit-scrollbar {
 
 body .side-panel .scroll-y::-webkit-scrollbar-thumb {
     border-radius: 0 !important;
-    background-color: #D0D1D4 !important;
-    border: 1px solid #1E1E1F !important;
-    box-shadow: inset 0 -2px #58585A !important;
+    background-color: var(--oreui-scroll-thumb) !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    box-shadow: inset 0 -2px var(--oreui-scroll-thumb-shadow) !important;
 }
 
 body .side-panel .panel-content .set-top,

@@ -10,7 +10,7 @@ export const CONFIG_CHANNEL = 'qq-oreui:config-sync';
 export const UPSTREAM_META = Object.freeze({
     pluginName: PLUGIN_ID,
     pluginAuthor: 'Engine',
-    version: '0.1.8',
+    version: '0.2.0',
     upstreamAuthor: 'Spectrollay',
     upstreamRepo: 'https://github.com/Spectrollay-OreUI/OreUI',
     licenseName: 'MIT License',
@@ -37,6 +37,8 @@ export const DEFAULT_CONFIG = Object.freeze({
     recentListStyle: true,
     chatBubbleStyle: true,
     embeddedSendButtons: true,
+    profileAndContactsStyle: true,
+    mediaAndDialogsStyle: true,
     settingsStyle: true,
     loginWindowStyle: true,
 });
@@ -51,6 +53,8 @@ const BOOLEAN_KEYS = [
     'recentListStyle',
     'chatBubbleStyle',
     'embeddedSendButtons',
+    'profileAndContactsStyle',
+    'mediaAndDialogsStyle',
     'settingsStyle',
     'loginWindowStyle',
 ];
