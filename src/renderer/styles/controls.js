@@ -20,8 +20,17 @@ body .q-button {
     border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
     font-family: var(--oreui-font-ui);
     font-weight: 600;
-    padding-bottom: calc(5px + var(--oreui-shadow-depth) / 2);
+    padding-top: 4px;
+    padding-bottom: calc(4px + var(--oreui-shadow-depth) / 2);
+    line-height: 1.2;
     transition: background-color 0.08s ease, transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+body .q-button .q-button__slot-warp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
 }
 
 body .q-button--primary {
@@ -352,7 +361,11 @@ body .q-tabs-item {
 
 body .q-badge-num,
 body .q-badge-text {
-    font-family: var(--oreui-font-display);
+    font-family: var(--oreui-font-ui) !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1 !important;
+    padding: 0 4px !important;
     border: 1px solid var(--oreui-border-outer);
 }
 

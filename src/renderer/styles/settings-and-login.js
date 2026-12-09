@@ -303,6 +303,24 @@ body .setting-main .personalized-page,
 body .setting-main .topbar-tools-page,
 body .setting-main .screen-shot,
 body .setting-main .appearance-theme,
+body .setting-main .file,
+body .setting-main .screenshot-record,
+body .setting-main .panel,
+body .setting-main .popup .new-msg,
+body .setting-main .popup .popup-remind,
+body .setting-main .message-remind .new-msg,
+body .setting-main .message-remind .popup-remind,
+body .setting-main .cue-tone,
+body .setting-main .cue-tone-subs,
+body .setting-main .tray-msg-box,
+body .setting-main .location-setting,
+body .setting-main .storage-item,
+body .storage-space .storage-item,
+body .setting-main .account-bind__container,
+body .setting-main .third-party-auth__list,
+body .setting-main .game-auth-detail__card,
+body .setting-main .system-themes-categories-item,
+body .setting-main .free-themes,
 body .group-msg-container,
 body .sidebar-notify .notify-list,
 body .service-notify-list {
@@ -315,12 +333,21 @@ body .service-notify-list {
 }
 
 body .appearance-item,
-body .appearance-item-img {
+body .appearance-item-img,
+body .setting-main .file .blink-ft,
+body .setting-main .panel .panel-item,
+body .setting-main .panel .panel-item-image {
     border-radius: 0 !important;
 }
 
 body .setting-item-group > .setting-item:not(:last-child),
 body .setting-main .chat-page__item:not(:last-of-type),
+body .setting-main .file__item:not(:last-of-type),
+body .setting-main .screenshot-record__item:not(:last-of-type),
+body .setting-main .screen-shot__item:not(:last-of-type),
+body .setting-main .popup .new-msg__item:not(:last-child),
+body .setting-main .message-remind .new-msg__item:not(:last-child),
+body .setting-main .cue-tone-subs__item:not(:last-child),
 body .sidebar-notify .notify-list__item:not(:last-child),
 body .clovernt-panel .clovernt-card > .clovernt-row:not(:last-child) {
     border-bottom: 1px solid var(--oreui-divider) !important;
@@ -329,15 +356,125 @@ body .clovernt-panel .clovernt-card > .clovernt-row:not(:last-child) {
 
 body .setting-item-group > .setting-item:last-child,
 body .setting-main .chat-page__item:last-of-type,
+body .setting-main .file__item:last-of-type,
+body .setting-main .screenshot-record__item:last-of-type,
+body .setting-main .screen-shot__item:last-of-type,
+body .setting-main .popup .new-msg__item:last-child,
+body .setting-main .message-remind .new-msg__item:last-child,
+body .setting-main .cue-tone-subs__item:last-child,
 body .sidebar-notify .notify-list__item:last-child,
 body .clovernt-panel .clovernt-card > .clovernt-row:last-child {
     border-bottom: none !important;
     box-shadow: none !important;
 }
 
+body .setting-main .location-setting .data-dir {
+    border-top: 1px solid var(--oreui-divider) !important;
+    box-shadow: inset 0 1px 0 var(--oreui-divider-highlight);
+}
+
 body .setting-item.setting-item + .setting-item:before {
     background-color: var(--oreui-divider) !important;
     box-shadow: 0 1px 0 var(--oreui-divider-highlight);
+}
+
+/* 存储管理：20 MB 数字输入框放宽并居中 */
+body .file-auto-backup__size-input {
+    width: 64px !important;
+    min-width: 64px !important;
+}
+
+body .file-auto-backup__size-input .q-input__inner,
+body .file-auto-backup__size-input input {
+    padding: 0 6px !important;
+    text-align: center !important;
+    height: 28px !important;
+    line-height: 28px !important;
+}
+
+/* 存储空间子页面：返回按钮方正化与扫描圆环替换为 OreUI 强调色 */
+body .setting-title .back-icon,
+body .setting-title .q-icon,
+body .setting-title button {
+    border-radius: 0 !important;
+}
+
+body .storage-chart .loading0 {
+    stroke: var(--oreui-bg-card) !important;
+}
+
+body .storage-chart .loading1,
+body .storage-chart .loading2,
+body .storage-chart .loading3 {
+    stroke: var(--oreui-accent-bright) !important;
+    filter: none !important;
+}
+
+/* 账号绑定与授权：隐私说明行分割线与提示图标配色（保留微信品牌图标原貌） */
+body .setting-main .privacy-notice__content {
+    border-radius: 0 !important;
+    background-color: transparent !important;
+}
+
+body .setting-main .privacy-notice__divider {
+    background-color: var(--oreui-divider) !important;
+    box-shadow: 0 1px 0 var(--oreui-divider-highlight);
+    margin: 8px 0 !important;
+}
+
+body .setting-main .privacy-notice__icon,
+body .setting-main .privacy-notice__icon svg {
+    color: var(--oreui-accent-bright) !important;
+}
+
+/* 超级调色盘：预览窗、侧边工具按钮、主题小卡与选中态全部 OreUI 方正化 */
+body .setting-main .abstract-appearance-preview,
+body .setting-main .q-appearance-preview {
+    border-radius: 0 !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+body .setting-main .super-palette .miracle-background,
+body .setting-main .super-palette .preview-content__bg,
+body .setting-main .super-palette .preview-content .count-down,
+body .setting-main .super-palette .themes-item,
+body .setting-main .super-palette .themes-item *,
+body .setting-main .system-themes-categories .system-themes-list .themes-item,
+body .setting-main .system-themes-categories .system-themes-list .themes-item.is-active:after,
+body .setting-main .system-themes-categories-item .introduce .color-picker,
+body .setting-main .system-themes-categories-item .introduce .color-picker__inner,
+body .setting-main .color-picker .picker-header,
+body .setting-main .color-picker .texture-list .texture-item,
+body .setting-main .appearance-theme .aio-bg-texture .texture-list .texture-item,
+body .setting-main .appearance-theme .aio-bg-texture .texture-list .texture-item .q-miracle-background,
+body .setting-main .introduce-card,
+body .setting-main .introduce-card .content .media {
+    border-radius: 0 !important;
+}
+
+body .setting-main .color-adapter .button {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-card) !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    box-shadow:
+        inset 0 -2px var(--oreui-bevel-bottom),
+        inset 1px 1px var(--oreui-specular-tl) !important;
+}
+
+body .setting-main .color-adapter .button:hover {
+    background-color: var(--oreui-bg-hover) !important;
+}
+
+body .setting-main .system-themes-categories .system-themes-list .themes-item,
+body .setting-main .super-palette .themes-item {
+    border: 1px solid var(--oreui-border-outer) !important;
+}
+
+body .setting-main .system-themes-categories .system-themes-list .themes-item.is-active,
+body .setting-main .super-palette .themes-item.is-active {
+    box-shadow: 0 0 0 2px var(--oreui-accent-bright) !important;
+    border-color: var(--oreui-accent-bright) !important;
 }
 
 /* CloverNT 设置面板适配 */

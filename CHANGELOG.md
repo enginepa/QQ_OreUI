@@ -2,6 +2,18 @@
 
 本项目遵循 [语义化版本 (Semantic Versioning)](https://semver.org/lang/zh-CN/)。
 
+## [0.1.6] - 2026-12-09
+
+基于 8 张设置子页面、未读角标与多行输入框实机截图反馈的全面补全与体验修复。
+
+### 修复与优化
+
+- **全面补全 QQ 设置子页面卡片规范**：将「文件（`.file`）」「截图和录屏（`.screenshot-record`）」「面板模式（`.panel`）」「消息通知（`.popup .new-msg` / `.popup-remind` / `.cue-tone`）」「存储管理（`.location-setting`）」「存储空间（`.storage-item`）」「账号绑定与授权（`.account-bind__container` / `.third-party-auth__list`）」及「超级调色盘（`.system-themes-categories-item` / `.free-themes`）」全部纳入统一 OreUI 方正卡片与深槽双线分隔体系。
+- **存储管理与空间子页面细节修复**：放宽并居中「自动下载小于 `20 MB`」输入框消除数字右侧裁切；微调 `.q-button` 上下内边距实现按钮文字垂直居中；统一「存储空间」子页返回键方正态并用 OreUI 强调色替换扫描环亮青圆点。
+- **超级调色盘全面 OreUI 化**：将预览窗、右侧 4 个工具按钮（`.color-adapter .button`）、主题预览小卡与「默认主题」标签全面方正化并加入 OreUI 选中态边框。
+- **会话未读数字角标清晰化**：将 `.q-badge-num` / `.q-badge-text` 从宽像素标题字切换为清晰加粗正文字体 + `tabular-nums`，彻底解决 `16px` 小格内数字糊连问题。
+- **修复聊天输入框第 4 行底部截断**：将 `.msg-input` 及全部内层包装容器（`*:has(.ExEditor-qq-msg-editor)`、`.qq-msg-editor__root` 等）收紧为 `flex: 1 1 0%` + `max-height: 100%` + `overflow: hidden`，让超出可视行数时立刻在 `.ExEditor-qq-msg-editor` 内正常滚动并完整展示光标所在行，同时保持空输入时无滚动条。
+
 ## [0.1.5] - 2026-12-09
 
 ### 修复

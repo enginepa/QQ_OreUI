@@ -251,10 +251,15 @@ body .recent-contact-item .item__title .secondary-info {
 }
 
 body .list-item .summary-bubble .q-badge-num,
-body .list-item .summary-bubble .q-badge-text {
+body .list-item .summary-bubble .q-badge-text,
+body .recent-contact-item .summary-bubble .q-badge-num,
+body .recent-contact-item .summary-bubble .q-badge-text {
     border-radius: 0 !important;
     border: 1px solid var(--oreui-border-outer);
-    font-family: var(--oreui-font-display);
+    font-family: var(--oreui-font-ui) !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1 !important;
 }
 `);
     }
