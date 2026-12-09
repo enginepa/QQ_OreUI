@@ -15,6 +15,10 @@ export function buildChatCss(config) {
 
     const PLAIN_BUBBLE_EXCLUSIONS =
         ':not(.container--personalization)' +
+        ':not(.mix-message__container--lottie-face)' +
+        ':not(.mix-message__container--market-face)' +
+        ':not(.mix-message__container--pic)' +
+        ':not(.mix-message__container--struct-markdown)' +
         ':not(:has(.mix-message__container--lottie-face))' +
         ':not(:has(.mix-message__container--market-face))' +
         ':not(:has(.mix-message__container--pic))' +
@@ -27,9 +31,15 @@ export function buildChatCss(config) {
 body .aio,
 body .aio-independent,
 body .chat-content-frame,
-body .chat-container {
+body .chat-container,
+body .chat-container .container-content {
     background-color: var(--oreui-bg-chat) !important;
     border-radius: 0 !important;
+}
+
+body .dark-mode-overlay {
+    display: none !important;
+    background: transparent !important;
 }
 
 body .panel-header.chat-header-native,
@@ -38,6 +48,10 @@ body .chat-header {
     border-bottom: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
     border-radius: 0 !important;
     box-shadow: inset 0 2px var(--oreui-bevel-top);
+}
+
+body .chat-header .chat-header__contact-name {
+    border-radius: 0 !important;
 }
 
 body .panel-header.chat-header-native .chat-header__contact-name,
@@ -146,6 +160,9 @@ body .chat-msg-area__vlist .msg-content-container.container--others${PLAIN_BUBBL
 
 /* 个性装扮气泡与纯图片 / 表情包保持透明背景与原始前景文字 */
 body .chat-msg-area__vlist .msg-content-container.container--personalization,
+body .chat-msg-area__vlist .msg-content-container.mix-message__container--lottie-face,
+body .chat-msg-area__vlist .msg-content-container.mix-message__container--market-face,
+body .chat-msg-area__vlist .msg-content-container.mix-message__container--pic,
 body .chat-msg-area__vlist .msg-content-container:has(.mix-message__container--lottie-face),
 body .chat-msg-area__vlist .msg-content-container:has(.mix-message__container--market-face),
 body .chat-msg-area__vlist .msg-content-container:has(.mix-message__container--pic) {
@@ -154,17 +171,163 @@ body .chat-msg-area__vlist .msg-content-container:has(.mix-message__container--p
     box-shadow: none !important;
 }
 
+body .chat-msg-area__vlist .msg-content-container.mix-message__container--lottie-face,
+body .chat-msg-area__vlist .msg-content-container.mix-message__container--market-face,
+body .chat-msg-area__vlist .msg-content-container.mix-message__container--pic,
+body .chat-msg-area__vlist .msg-content-container:has(.mix-message__container--lottie-face),
+body .chat-msg-area__vlist .msg-content-container:has(.mix-message__container--market-face),
+body .chat-msg-area__vlist .msg-content-container:has(.mix-message__container--pic),
 body .pic-element,
+body .pic-element img,
+body .image-content,
+body .lottie-face-element,
 body .market-face-element {
     border-radius: 0 !important;
 }
 
-/* 消息内引用块 / 卡片 / 代码块统一去圆角 */
+/* 消息内引用块 / 卡片 / 代码块 / 表情回应 / 链接 / 语音 / 富文本消息统一去圆角与毛玻璃 */
 body .msg-content-container .reply-element,
 body .msg-content-container .forward-msg,
 body .msg-content-container .ark-view-message {
     border-radius: 0 !important;
     border-left: 4px solid var(--oreui-accent-bright);
+}
+
+body .cu-recalled-badge,
+body .cu-md-host .cu-md-toggle,
+body .cu-md-body code.cu-md-inline-code,
+body .cu-md-code-block,
+body .cu-md-copy-btn,
+body .cu-md-table-wrap,
+body .reaction-item,
+body .reaction-item-bg,
+body .more-reaction-item,
+body .link-info .link-info__area .link-info__content,
+body .link-info .link-info__area .link-info__icon,
+body .message-btn-items,
+body .btn-adelie-border,
+body .adelie-action-bar-element .action-item,
+body .adelie-recommend-msg-element .recommend-item,
+body .ptt-element,
+body .ptt-element .ptt-element__button,
+body .ptt-element__bottom-area-text,
+body .send-mask .section.bg-color-blue {
+    background-color: var(--oreui-accent) !important;
+    color: var(--oreui-accent-text) !important;
+}
+
+body .send-mask .section.bg-color-blue .primary,
+body .send-mask .section.bg-color-blue .secondary,
+body .send-mask .section.bg-color-blue .send-file-mask-icon {
+    color: var(--oreui-accent-text) !important;
+}
+
+body .send-mask .section.bg-color-gray {
+    background-color: var(--oreui-bg-panel) !important;
+    color: var(--oreui-text-primary) !important;
+}
+
+body .send-mask .section.bg-color-gray .primary,
+body .send-mask .section.bg-color-gray .secondary,
+body .send-mask .section.bg-color-gray .send-file-mask-icon {
+    color: var(--oreui-text-primary) !important;
+}
+
+body .ptt-translate-btn,
+body .long-struct-message__inner,
+body .av-message__container.can-click--self:hover:after,
+body .av-message__container.can-click--self:active:after,
+body .av-message__container.can-click--other:hover:after,
+body .av-message__container.can-click--other:active:after,
+body .msg-preview,
+body .mask-message__tips,
+body .single-line-banner__logo,
+body .single-line-banner__close,
+body .double-line-banner__logo,
+body .double-line-banner__close,
+body .dataline-top-bars .guide,
+body .svip-tips,
+body .file-status-mask,
+body .file-status .file-status__btn,
+body .fileset_upload-tip .right-icon,
+body .online-file,
+body .online-file .ops-btn--mini-fishing .icon-button,
+body .send-mask,
+body .merge-area-mask,
+body .bot-panel-wrapper,
+body .bot-panel-wrapper .bot-panel-wrapper-empty,
+body .command-info,
+body .service-info,
+body .history-info,
+body .command-item,
+body .import-progress .import-progress__bar,
+body .import-progress .import-progress__bar div,
+body .import-progress .import-progress__reimport,
+body .import-progress .import-progress__close,
+body .ai-file-card,
+body .external-link-wrapper,
+body .richui-media-scroll__item,
+body .richui-labels__item,
+body .ai-qhorizcards .horiz-card__tag,
+body .locationElement,
+body .pub-single-pic .img-container,
+body .pub-single-pic__small-btn .left .appIcon,
+body .pub-multi-pic .img-container,
+body .pub-multi-pic .action-item__img,
+body .pub-single-video .img-container,
+body .pub-single-pic .not-support,
+body .public-account-local-wrapper,
+body .pub-count-down__head__icon,
+body .transfer-element,
+body .transfer-element.clicked:before,
+body .transfer-element:active:before,
+body .transfer-element__content,
+body .lucky-money__bg,
+body .lucky-money__detail,
+body .wallet-message__container,
+body .password-luckymoney-tip,
+body .editor-at-panel,
+body .editor-qqface-short-panel,
+body .menu-stickers-panel,
+body .menu-stickers-panel .stickers-list .stickers-list-item,
+body .menu-stickers-wrapper .menu-stickers,
+body .menu-stickers-wrapper .menu-stickers-item,
+body .aio-right-click-menu:before,
+body .more-panel-btn,
+body .icon-wrapper {
+    border-radius: 0 !important;
+}
+
+body .send-mask .section.bg-color-blue {
+    background-color: var(--oreui-accent) !important;
+    color: var(--oreui-accent-text) !important;
+}
+
+body .send-mask .section.bg-color-blue .primary,
+body .send-mask .section.bg-color-blue .secondary,
+body .send-mask .section.bg-color-blue .send-file-mask-icon {
+    color: var(--oreui-accent-text) !important;
+}
+
+body .send-mask .section.bg-color-gray {
+    background-color: var(--oreui-bg-panel) !important;
+    color: var(--oreui-text-primary) !important;
+}
+
+body .send-mask .section.bg-color-gray .primary,
+body .send-mask .section.bg-color-gray .secondary,
+body .send-mask .section.bg-color-gray .send-file-mask-icon {
+    color: var(--oreui-text-primary) !important;
+}
+
+body .ptt-translate-btn,
+body .online-file,
+body .send-mask.is-visible,
+body .merge-area-mask,
+body .ai-qhorizcards .horiz-card__tag,
+body .file-message__multi-pic .multi-pic__more-mask,
+body .file-message__multi-pic .multi-pic__progress-bar {
+    backdrop-filter: none !important;
 }
 
 /* ==================== 聊天文件消息卡片 (.normal-file) 与侧边快捷按钮 ==================== */
@@ -230,6 +393,15 @@ body .message-tips,
 body .q-gray-tip,
 body .chat-msg-area__tip {
     border-radius: 0 !important;
+}
+
+body .message-tips .msg-text-tail,
+body .msg-text-tail {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-card) !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    color: var(--oreui-text-secondary) !important;
+    box-shadow: inset 0 -1px var(--oreui-bevel-bottom);
 }
 
 body .chat-msg-area__tip--top-btn,
@@ -517,9 +689,28 @@ body .chat-input-area .operation .send-btn-wrap .send-setting__wrapper * {
     cursor: pointer !important;
 }
 
+body .chat-input-area .operation .send-btn-wrap .send-setting__wrapper,
+body .chat-input-area .operation .send-btn-wrap .send-setting__wrapper .q-icon,
+body .chat-input-area .operation .send-btn-wrap .send-setting__wrapper svg {
+    color: var(--oreui-accent-text) !important;
+    fill: currentColor !important;
+}
+
 body .chat-input-area .operation .send-btn-wrap:has(.send--disabled) .send-setting__wrapper {
     color: var(--oreui-disabled-text) !important;
-    opacity: 0.9 !important;
+    opacity: 0.92 !important;
+}
+
+body .chat-input-area .operation .send-btn-wrap:has(.send--disabled) .send-setting__wrapper .q-icon,
+body .chat-input-area .operation .send-btn-wrap:has(.send--disabled) .send-setting__wrapper svg {
+    color: var(--oreui-disabled-text) !important;
+    fill: currentColor !important;
+    opacity: 1 !important;
+}
+
+body .chat-input-area .operation .send-btn-wrap:has(.send--disabled) .divider {
+    border-right-color: var(--oreui-disabled-text) !important;
+    opacity: 0.45 !important;
 }
 
 body .chat-input-area .operation .send-btn-wrap:hover:not(:has(.send--disabled)) {
@@ -533,11 +724,13 @@ body .chat-input-area .operation .send-btn-wrap:active:not(:has(.send--disabled)
 }
 
 body .chat-input-area .operation .send {
+    border-radius: 0 !important;
     font-family: var(--oreui-font-ui);
     font-weight: 700;
 }
 
 body .chat-input-area .operation .send--disabled {
+    border-radius: 0 !important;
     opacity: 0.92 !important;
     color: var(--oreui-disabled-text) !important;
     cursor: not-allowed !important;

@@ -210,9 +210,12 @@ body .q-radio__input {
 }
 
 /* ==================== OreUI 输入框 & 搜索框 (.q-input / .q-search / .q-textarea) ==================== */
+body .q-search {
+    border-radius: 0 !important;
+}
+
 body .q-input,
 body .q-textarea,
-body .q-search,
 body .q-search__input {
     border-radius: 0 !important;
     background-color: var(--oreui-bg-input) !important;
@@ -223,13 +226,15 @@ body .q-search__input {
 }
 
 body .q-input .q-input__inner,
-body .q-textarea .q-textarea__inner {
+body .q-textarea .q-textarea__inner,
+body .q-search__input .suffix {
     border-radius: 0 !important;
 }
 
 body .q-input:focus-within,
 body .q-textarea:focus-within,
-body .q-search:focus-within {
+body .q-search__input:focus-within,
+body .q-search__input.is-focus {
     border-color: var(--oreui-accent-bright) !important;
 }
 
@@ -299,15 +304,32 @@ body .q-pulldown-menu-list-item.selected {
 /* ==================== OreUI 弹窗 / 浮层 / Toast / Tooltip / Tag ==================== */
 body .q-dialog-main,
 body .q-dialog .q-dialog-main-new,
+body .override-custom-dialog,
 body .q-popover,
 body .q-popup,
-body .q-float-card {
+body .q-popup__main,
+body .q-notification,
+body .q-float-card,
+body .driver-popover,
+body .guide-tips,
+body .guide-tips:before,
+body .guide-screenshot-auto-save,
+body .guide-screenshot-auto-save:before {
     border-radius: 0 !important;
     background-color: var(--oreui-bg-panel) !important;
     border: 2px solid var(--oreui-border-outer) !important;
     box-shadow:
         inset 2px 2px var(--oreui-specular-tl),
         0 6px 0 rgba(0, 0, 0, 0.36) !important;
+}
+
+body .driver-popover-footer button,
+body .guide-tips .guide-tips-button,
+body .q-like-button,
+body .q-list,
+body .is-pill-style,
+body .is-pill-style:after {
+    border-radius: 0 !important;
 }
 
 body .q-dialog-main .q-dialog-header {
@@ -338,7 +360,8 @@ body .q-dialog-main .q-dialog-close:hover {
     color: #FFFFFF !important;
 }
 
-body .q-toast-item {
+body .q-toast-item,
+body .q-toast-item--no-icon {
     border-radius: 0 !important;
     background-color: var(--oreui-toast-bg) !important;
     color: var(--oreui-toast-text) !important;
@@ -398,6 +421,32 @@ body .q-badge-text {
     line-height: 1 !important;
     padding: 0 4px !important;
     border: 1px solid var(--oreui-border-outer);
+}
+
+body .q-badge-sub.q-badge__grey,
+body .q-badge__grey .q-badge-sub {
+    background-color: var(--oreui-badge-grey-bg) !important;
+    color: #FFFFFF !important;
+}
+
+body .q-color-picker,
+body .q-color-picker-container,
+body .q-color-picker-container .mask,
+body .q-color-picker .input-area .color-preview,
+body .q-color-picker .input-area .color-input input,
+body .q-color-picker-hue .hue,
+body .q-color-picker-hue .pointer-circle,
+body .q-color-picker-saturation-container .pointer-handler,
+body .q-color-picker-saturation .blackness,
+body .q-color-picker-saturation .hue,
+body .q-color-picker-saturation .whiteness,
+body .saturation-container .pointer,
+body .shortcuts-conflict-dialog .head-img,
+body .shortcuts-conflict-dialog .recommend-shortcuts .shortcut-acc,
+body .shortcuts-conflict-dialog .shortcut-input .item-container .item-body,
+body .item-body,
+body .item-body-active {
+    border-radius: 0 !important;
 }
 
 body .q-badge-dot {
@@ -494,7 +543,8 @@ body .scrollbar-hover:not(.scroll-view--hide-scrollbar):not(.v-list-area)::-webk
 body .q-scroll-view:not(.scroll-view--hide-scrollbar)::-webkit-scrollbar-thumb,
 body .setting-main .wrapper::-webkit-scrollbar-thumb,
 body .clovernt-panel::-webkit-scrollbar-thumb,
-body .qqstickers::-webkit-scrollbar-thumb {
+body .qqstickers::-webkit-scrollbar-thumb,
+body .group-message-forbidden-menu::-webkit-scrollbar-thumb {
     border-radius: 0 !important;
     background-color: var(--oreui-scroll-thumb) !important;
     border: 1px solid var(--oreui-border-outer) !important;

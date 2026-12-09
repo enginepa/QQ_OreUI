@@ -167,6 +167,22 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --nt_bg_top_light_2_overlay_hover_2_mix: #58585A;
     --nt_bg_top_light_2_overlay_pressed_2_mix: #313233;
     --nt_bg_nav_2_60_2_alpha: rgba(30, 30, 31, 0.92);
+    --nt_bg_nav_secondary_2_60_2_alpha: rgba(43, 44, 45, 0.94);
+    --nt_bg_bottom_standard_2_50_2_alpha: #242425;
+    --nt_text_primary_2_60_2_alpha: rgba(255, 255, 255, 0.72);
+
+    --tag_gray_bg: rgba(255, 255, 255, 0.12);
+    --tag_gray_text: #E6E8EB;
+    --tag_blue_bg: rgba(46, 107, 229, 0.28);
+    --tag_blue_text: #B7CEFF;
+    --tag_orange_bg: rgba(255, 232, 102, 0.20);
+    --tag_orange_text: #FFE866;
+
+    --text-primary: #FFFFFF;
+    --text-primary-light: #E6E8EB;
+    --text-secondary-01: #C8CACF;
+    --text-secondary-02: #B0B2B8;
+    --text-link: ${accent.bright};
 
     /* CloverNT 设置面板覆写变量 */
     --clovernt-radius-card: 0px;
@@ -175,6 +191,8 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --clovernt-radius-toast: 0px;
     --clovernt-radius-badge: 0px;
     --clovernt-ok-bg: rgba(60, 133, 39, 0.28);
+    --clovernt-warn-bg: rgba(255, 232, 102, 0.20);
+    --clovernt-error-bg: rgba(202, 54, 54, 0.28);
 
     /* 滚轮、禁用态与 Toast 语义变量 (Dark) */
     --oreui-scroll-thumb: #D0D1D4;
@@ -186,6 +204,7 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --oreui-toast-bg: #1F1F1F;
     --oreui-toast-text: #FFFFFF;
     --oreui-toast-border: #000000;
+    --oreui-badge-grey-bg: #58585A;
     --oreui-link-text: ${accent.bright};`;
     }
 
@@ -300,7 +319,7 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --bubble_guest: #FFFFFF;
     --bubble_guest_text: #1E1E1F;
 
-    --feedback_success: #3C8527;
+    --feedback_success: #215E14;
     --feedback_warning: #D3791F;
     --feedback_error: #CA3636;
 
@@ -321,6 +340,22 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --nt_bg_top_light_2_overlay_hover_2_mix: #E6E8EB;
     --nt_bg_top_light_2_overlay_pressed_2_mix: #D0D1D4;
     --nt_bg_nav_2_60_2_alpha: rgba(208, 209, 212, 0.94);
+    --nt_bg_nav_secondary_2_60_2_alpha: rgba(220, 222, 224, 0.96);
+    --nt_bg_bottom_standard_2_50_2_alpha: #DCDEE0;
+    --nt_text_primary_2_60_2_alpha: #48494A;
+
+    --tag_gray_bg: #DCDEE0;
+    --tag_gray_text: #313233;
+    --tag_blue_bg: #DCE7FC;
+    --tag_blue_text: #1452CC;
+    --tag_orange_bg: #FFF3C4;
+    --tag_orange_text: #9A4D00;
+
+    --text-primary: #1E1E1F;
+    --text-primary-light: #313233;
+    --text-secondary-01: #48494A;
+    --text-secondary-02: #58585A;
+    --text-link: #1452CC;
 
     /* CloverNT 设置面板覆写变量 */
     --clovernt-radius-card: 0px;
@@ -329,6 +364,8 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --clovernt-radius-toast: 0px;
     --clovernt-radius-badge: 0px;
     --clovernt-ok-bg: rgba(60, 133, 39, 0.18);
+    --clovernt-warn-bg: #FFF3C4;
+    --clovernt-error-bg: rgba(202, 54, 54, 0.16);
 
     /* 滚轮、禁用态与 Toast 语义变量 (Light) */
     --oreui-scroll-thumb: #8C8D90;
@@ -336,10 +373,11 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --oreui-scroll-thumb-shadow: #48494A;
     --oreui-disabled-bg: #D0D1D4;
     --oreui-disabled-shadow: #B1B2B5;
-    --oreui-disabled-text: #58585A;
+    --oreui-disabled-text: #3A3B3D;
     --oreui-toast-bg: #313233;
     --oreui-toast-text: #FFFFFF;
     --oreui-toast-border: #1E1E1F;
+    --oreui-badge-grey-bg: #58585A;
     --oreui-link-text: ${accent.hover};`;
 }
 

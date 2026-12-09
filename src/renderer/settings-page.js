@@ -82,7 +82,7 @@ export function registerOreUISettingsPage(configStore, assetManager) {
                 const heroText = document.createElement('div');
                 const titleEl = document.createElement('h3');
                 titleEl.className = 'qq-oreui-hero__title';
-                titleEl.textContent = `QQ_OreUI v${meta.version || UPSTREAM_META.version}`;
+                titleEl.textContent = `QQ_OreUI v${UPSTREAM_META.version}`;
 
                 const subEl = document.createElement('p');
                 subEl.className = 'qq-oreui-hero__sub';

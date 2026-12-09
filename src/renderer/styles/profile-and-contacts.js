@@ -18,6 +18,7 @@ export function buildProfileAndContactsCss(config) {
 body .mini-buddy,
 body .mini-group,
 body .buddy-profile,
+body .robot-profile,
 body .qrcode-card,
 body .group-qrcode-card,
 body .qrcode-viewer-dialog,
@@ -27,6 +28,7 @@ body .attribute-panel,
 body .download-box {
     border-radius: 0 !important;
     background-color: var(--oreui-bg-panel) !important;
+    background-image: none !important;
     border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
     box-shadow:
         inset 2px 2px var(--oreui-specular-tl),
@@ -43,6 +45,8 @@ body .buddy-profile__file-preview-cover,
 body .remark__content,
 body .photo-wall img,
 body .group-profile__tag,
+body .group-profile-card__groupcode-wrap,
+body .robot-profile__header-using-label,
 body .robot-profile__details__preview-img .preview-img-item,
 body .robot-profile__details__preview-img .preview-img-item:after,
 body .group-qrcode-card__guild,
@@ -82,6 +86,10 @@ body .category-block-wrapper .category-row .subcategories .subCate-item,
 body .cascader .cascader__trigger,
 body .cascader-item,
 body .edit-item,
+body .group-field .field-body,
+body .group-user .group-user__content,
+body .group-user .group-user__content .qzone-feed:hover,
+body .group-edit-dialog .el-textarea__inner:focus,
 body .avatar-upload-dialog,
 body .avatar-upload-edit .edit-select,
 body .avatar-upload-edit .edit-select .edit-selcet-border,

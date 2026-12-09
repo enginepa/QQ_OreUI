@@ -41,9 +41,15 @@ export function createInteractionController(assetManager) {
 
         if (!soundActive) return;
 
+        // 发送下拉设置箭头 -> click.ogg
+        if (target.closest('.send-setting__wrapper')) {
+            void assetManager.playSound('click');
+            return;
+        }
+
         // 主按钮 / 发送按钮 / OreUI 绿色按钮 -> button.ogg
         const primaryBtn = target.closest(
-            '.q-button--primary:not([aria-disabled="true"]):not(:disabled), .qq-oreui-btn--green, .send-btn-wrap:not(:has(.send--disabled))',
+            '.q-button--primary:not([aria-disabled="true"]):not(:disabled), .qq-oreui-btn--green, .send-btn-wrap:not(.send-btn--disabled):not(:has(.send--disabled))',
         );
         if (primaryBtn) {
             void assetManager.playSound('button');
@@ -52,7 +58,7 @@ export function createInteractionController(assetManager) {
 
         // 次要按钮 / 菜单 / 导航项 / 会话条目 -> click.ogg
         const interactive = target.closest(
-            '.q-button:not([aria-disabled="true"]):not(:disabled), .qq-oreui-btn, .q-checkbox:not(.is-disabled), .q-pulldown-menu-button, .q-context-menu-item, .nav .nav-item, .nav-bar .nav-item, .func-menu__item',
+            '.q-button:not([aria-disabled="true"]):not(:disabled), .qq-oreui-btn, .q-checkbox:not(.is-disabled), .q-pulldown-menu-button, .q-context-menu-item, .nav .nav-item, .nav-bar .nav-item, .func-menu__item, .pin-collapse-bar',
         );
         if (interactive) {
             void assetManager.playSound('click');

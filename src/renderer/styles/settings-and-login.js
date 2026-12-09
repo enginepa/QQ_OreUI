@@ -234,9 +234,20 @@ body .setting-layout {
     background-color: var(--oreui-bg-base) !important;
 }
 
+body .setting-layout .setting-tab,
+body.acrylic .setting-layout .setting-tab,
 body .setting-layout .nav-bar-wrapper {
+    background: var(--oreui-bg-sidebar) !important;
     background-color: var(--oreui-bg-sidebar) !important;
     border-right: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    box-shadow: inset -2px 0 var(--oreui-bevel-bottom);
+}
+
+html body .setting-layout .default-background[class],
+html body[q-theme="dark"] .setting-layout .default-background[class],
+html body.acrylic[q-platform="win32"][q-theme="dark"][is-base-theme="true"] .default-background[class] {
+    background: var(--oreui-bg-nav) !important;
+    background-image: none !important;
 }
 
 body .setting-layout .setting-main {
@@ -246,6 +257,20 @@ body .setting-layout .setting-main {
 body .setting-title {
     font-family: var(--oreui-font-display);
     border-bottom: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+}
+
+body .setting-title.can-hover {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+body .setting-title.can-hover:hover:after {
+    display: none !important;
+}
+
+body .setting-title__clickable {
+    border-radius: 0 !important;
+    padding: 2px 8px 2px 2px;
 }
 
 body .nav-bar .nav-item {
@@ -313,6 +338,10 @@ body .setting-main .third-party-auth__list,
 body .setting-main .game-auth-detail__card,
 body .setting-main .system-themes-categories-item,
 body .setting-main .free-themes,
+body .setting-main .shotcut .common-shotcut,
+body .setting-main .shotcut .more-shortcut-btn,
+body .setting-main .shotcut .more-shortcut-content .more-shortcuts-section,
+body .setting-main .shotcut .other-shortcut,
 body .group-msg-container,
 body .sidebar-notify .notify-list,
 body .service-notify-list {
@@ -324,6 +353,7 @@ body .service-notify-list {
         inset 0 -2px var(--oreui-bevel-bottom);
 }
 
+body .setting-item,
 body .appearance-item,
 body .appearance-item-img,
 body .setting-main .file .blink-ft,
@@ -340,6 +370,11 @@ body .setting-main .screen-shot__item:not(:last-of-type),
 body .setting-main .popup .new-msg__item:not(:last-child),
 body .setting-main .message-remind .new-msg__item:not(:last-child),
 body .setting-main .cue-tone-subs__item:not(:last-child),
+body .setting-main .shotcut .common-shotcut .send-msg,
+body .setting-main .shotcut .common-shotcut .common-shotcut-item:not(:last-child),
+body .setting-main .shotcut .more-shortcut-content .more-shortcuts-section .more-shotcut-item:not(:last-child),
+body .setting-main .shotcut .other-shortcut .title.line,
+body .setting-main .shotcut .other-shortcut .more-shotcut-item:not(:last-child),
 body .sidebar-notify .notify-list__item:not(:last-child),
 body .clovernt-panel .clovernt-card > .clovernt-row:not(:last-child) {
     border-bottom: 1px solid var(--oreui-divider) !important;
@@ -354,10 +389,84 @@ body .setting-main .screen-shot__item:last-of-type,
 body .setting-main .popup .new-msg__item:last-child,
 body .setting-main .message-remind .new-msg__item:last-child,
 body .setting-main .cue-tone-subs__item:last-child,
+body .setting-main .shotcut .common-shotcut .common-shotcut-item:last-child,
+body .setting-main .shotcut .more-shortcut-content .more-shortcuts-section .more-shotcut-item:last-child,
+body .setting-main .shotcut .other-shortcut .more-shotcut-item:last-child,
 body .sidebar-notify .notify-list__item:last-child,
 body .clovernt-panel .clovernt-card > .clovernt-row:last-child {
     border-bottom: none !important;
     box-shadow: none !important;
+}
+
+/* 快捷键设置页 (.shotcut) 交互按钮、键位录入框与只读键帽 */
+body .setting-main .shotcut .more-shortcut-btn:hover {
+    background-color: var(--oreui-bg-hover) !important;
+}
+
+body .setting-main .shotcut .item-container:hover {
+    background-color: transparent !important;
+}
+
+body .setting-main .shotcut .item-body,
+body .shortcuts-conflict-dialog .shortcut-input .item-container .item-body {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-input) !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    box-shadow: inset 0 2px rgba(0, 0, 0, 0.16) !important;
+    height: 28px !important;
+    box-sizing: border-box !important;
+}
+
+body .setting-main .shotcut .item-body.item-body-active,
+body .setting-main .shotcut .item-body-active,
+body .shortcuts-conflict-dialog .shortcut-input .item-container .item-body.item-body-active {
+    border-color: var(--oreui-accent-bright) !important;
+    box-shadow: inset 0 0 0 1px var(--oreui-accent-bright) !important;
+}
+
+body .setting-main .shotcut .item-body-text {
+    color: var(--oreui-text-primary) !important;
+    font-family: var(--oreui-font-ui) !important;
+    font-weight: 600;
+}
+
+body .setting-main .shotcut .item-body-text-active {
+    color: var(--oreui-link-text) !important;
+}
+
+body .setting-main .shotcut .item-body-text-placeholder {
+    color: var(--oreui-text-muted) !important;
+}
+
+body .setting-main .shotcut .item-body-suffix {
+    color: var(--oreui-icon-secondary) !important;
+}
+
+body .setting-main .shotcut .more-shortcut-content .more-shortcuts-section .more-shotcut-item .shortcut-display {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-recess) !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    color: var(--oreui-text-primary) !important;
+    box-shadow: inset 0 -2px var(--oreui-bevel-bottom);
+    font-weight: 600;
+}
+
+body .setting-main .shotcut .send-msg .q-pulldown-menu-button {
+    height: 32px !important;
+    min-height: 32px !important;
+    line-height: 1.2 !important;
+    padding: 4px 10px 7px 10px !important;
+}
+
+body .shortcuts-conflict-dialog .recommend,
+body .shortcuts-conflict-dialog .recommend-shortcuts .shortcut-acc {
+    border-radius: 0 !important;
+}
+
+body .shortcuts-conflict-dialog .recommend-shortcuts .shortcut-acc {
+    background-color: var(--oreui-bg-card) !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    color: var(--oreui-text-primary) !important;
 }
 
 body .setting-main .location-setting .data-dir {
@@ -421,12 +530,26 @@ body .setting-main .privacy-notice__icon svg {
 
 /* 超级调色盘：预览窗、侧边工具按钮、主题小卡与选中态全部 OreUI 方正化 */
 body .setting-main .abstract-appearance-preview,
+body .setting-main .q-abstract-appearance-preview,
+body .setting-main .q-abstract-appearance-preview .miracle-bg,
 body .setting-main .q-appearance-preview {
     border-radius: 0 !important;
     border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
     box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35) !important;
 }
 
+body .setting-main .q-abstract-appearance-preview .texture-container,
+body .setting-main .custom-texture-background,
+body .setting-main .custom-theme__preview .preview-area,
+body .setting-main .system-themes,
+body .setting-main .transparency-bar .bar,
+body .setting-main .transparency-bar-container .pointer,
+body .setting-main .appearance-theme .color-select-area,
+body .setting-main .appearance-theme .aio-bg-texture .texture-list .texture-item-selected:after,
+body .setting-main .font-size-setting .el-slider__runway,
+body .setting-main .font-size-setting .el-slider__bar,
+body .setting-main .font-size-setting .el-slider__stop,
+body .setting-main .font-size-setting .el-slider__button,
 body .setting-main .super-palette .miracle-background,
 body .setting-main .super-palette .preview-content__bg,
 body .setting-main .super-palette .preview-content .count-down,

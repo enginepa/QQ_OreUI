@@ -17,13 +17,78 @@ export function buildMainShellCss(config) {
     if (config.sidebarStyle) {
         parts.push(`
 /* ==================== 主容器与顶部窗口控制栏 ==================== */
-body .global-container,
-body[is-base-theme="true"] .global-container,
-body[is-simple-theme="true"] .global-container,
-body[q-theme="dark"][is-base-theme="true"] .global-container,
-body[q-platform="win32"][is-base-theme="true"]:not([q-theme="dark"]):not(.acrylic) .global-container {
+html body .global-container[class],
+html body[is-base-theme="true"] .global-container[class],
+html body[is-simple-theme="true"] .global-container[class],
+html body[is-simple-theme="true"][q-theme="dark"] .global-container[class],
+html body[q-theme="dark"][is-base-theme="true"] .global-container[class],
+html body.acrylic[q-platform="win32"][q-theme="dark"][is-base-theme="true"] .global-container[class],
+html body[q-platform="win32"][is-base-theme="true"]:not([q-theme="dark"]):not(.acrylic) .global-container[class] {
     background: var(--oreui-bg-nav) !important;
     background-image: none !important;
+}
+
+html body .dark-mode-overlay {
+    display: none !important;
+    background: transparent !important;
+}
+
+html body .global-container .container-content,
+html body .container-content {
+    border-radius: 0 !important;
+}
+
+html body .global-container .container-content .container-content-view[class],
+html body[q-theme="dark"] .global-container .container-content .container-content-view[class],
+html body[is-base-theme="true"][q-theme="dark"] .global-container .container-content .container-content-view[class],
+html body[is-simple-theme="true"][q-theme="dark"] .global-container .container-content .container-content-view[class] {
+    background: var(--oreui-bg-chat) !important;
+}
+
+/* ==================== 顶部用户信息栏与天气小组件 (.topbar) ==================== */
+body .topbar .topbar-logo,
+body .topbar .topbar-profile .user-profile-card__menu .q-icon,
+body .topbar .topbar-profile .user-profile-card__menu .q-svg-icon.q-icon {
+    color: var(--oreui-icon-secondary) !important;
+}
+
+body .topbar .topbar-profile .profile-nickname,
+body .topbar .topbar-profile .profile-nickname__text {
+    color: var(--oreui-text-primary) !important;
+}
+
+body .topbar .topbar-profile .profile_longnick .profile_signature,
+body .topbar .topbar-profile .weather-widget,
+body .topbar .topbar-profile .weather-widget__title,
+body .topbar .topbar-profile .ai-assistant-entry__title {
+    color: var(--oreui-text-muted) !important;
+}
+
+body .topbar .topbar-profile .profile_longnick .profile_signature,
+body .topbar .topbar-profile .profile_longnick .profile_signature:focus-visible,
+body .topbar .topbar-profile .profile_longnick .profile_signature_input,
+body .topbar .topbar-profile .weather-widget,
+body .topbar .topbar-profile .user-profile-card__menu .icon-item,
+body .topbar .topbar-profile .user-profile-card__menu .icon-item:before,
+body .mini-fishing-entry-bubble {
+    border-radius: 0 !important;
+}
+
+body .topbar .topbar-profile .profile_longnick .profile_signature:hover,
+body .topbar .topbar-profile .weather-widget:hover {
+    background-color: var(--oreui-bg-hover) !important;
+    color: var(--oreui-text-primary) !important;
+}
+
+body .topbar .topbar-profile .profile_longnick .profile_signature_input {
+    background-color: var(--oreui-bg-input) !important;
+    border: 1px solid var(--oreui-accent-bright) !important;
+    color: var(--oreui-text-primary) !important;
+    caret-color: var(--oreui-accent-bright) !important;
+}
+
+body .topbar .topbar-divider {
+    background-color: var(--oreui-divider) !important;
 }
 
 body .titlebar .window-controls-container .window-icon-bg,
@@ -46,9 +111,18 @@ body .titlebar .window-controls-container div.window-icon-bg.window-close-bg:act
 }
 
 /* ==================== 左侧主功能导航栏 (.sidebar / .nav) ==================== */
+html body .container-content .container-sidebar,
+html body .sidebar,
+html body .sidebar-nav[class],
+html body[q-theme="dark"] .sidebar-nav[class],
+html body[is-base-theme="true"][q-theme="dark"] .sidebar-nav[class],
+html body[is-simple-theme="true"][q-theme="dark"] .sidebar-nav[class] {
+    background: var(--oreui-bg-sidebar) !important;
+    background-color: var(--oreui-bg-sidebar) !important;
+}
+
 body .container-content .container-sidebar,
 body .sidebar {
-    background-color: var(--oreui-bg-sidebar) !important;
     border-right: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
     box-shadow: inset -2px 0 var(--oreui-bevel-bottom);
 }
@@ -168,8 +242,23 @@ body .sidebar-promo {
 }
 
 body .func-menu .func-menu__item .icon-item:before,
-body .nav .nav-item .icon-item:before {
+body .nav .nav-item .icon-item:before,
+body .sidebar .nav-item .tab-item-mask,
+body .sidebar .nav-item .tab-item-img-mask,
+body .sidebar .more-item .mask,
+body .sidebar .nav-item-tianshu-tootips-v2,
+body .sidebar-promo__tag,
+body .sidebar-discovery-bubble,
+body .sidebar-discovery-bubble .sidebar-discovery-bubble-inner,
+body .sidebar-discovery-bubble .sidebar-discovery-bubble-icon,
+body .more-h-menu .more-h-menu-item,
+body .more-h-menu .more-h-menu-item .more-h-menu-pin,
+body .handoff-menu .empty-tip {
     border-radius: 0 !important;
+}
+
+body .func-menu .func-menu__item .icon-item:before,
+body .nav .nav-item .icon-item:before {
     background: transparent !important;
 }
 
@@ -186,6 +275,7 @@ body .sidebar-promo:hover {
 body .nav .nav-item.nav-item-active,
 body .nav .nav-item[aria-selected="true"],
 body .nav .nav-item[data-active="true"],
+body .nav .nav-item:has(.tab-item-mask.is-active),
 body .func-menu .func-menu__item.active {
     background-color: var(--oreui-bg-elevated) !important;
     border-color: var(--oreui-border-outer) !important;
@@ -221,10 +311,32 @@ body .two-col-layout .two-col-layout__main {
 }
 
 body .contact-top,
+body .contact-top-bar,
 body .recent-contact .contact-top {
     background-color: var(--oreui-bg-panel);
     border-bottom: var(--oreui-border-width) solid var(--oreui-border-outer);
     box-shadow: inset 0 1px var(--oreui-bevel-top);
+}
+
+body .main-search__search-input,
+body .main-search .search-content,
+body .main-search .search-result,
+body .main-search--narrowList .main-search__icon-wrapper,
+body .main-search--narrowList .main-search__icon-wrapper:hover:after,
+body .main-search--narrowList .main-search__icon-wrapper:active:after,
+body .contact-top-bar .narrow-btn,
+body .contact-top-bar .narrow-btn:hover:after,
+body .contact-top-bar .narrow-btn:active:after,
+body .contact-adder-btn--narrowList,
+body .contact-adder-btn--narrowList:hover:after,
+body .contact-adder-btn--narrowList:active:after {
+    border-radius: 0 !important;
+}
+
+body .main-search .search-content {
+    background-color: var(--oreui-bg-elevated) !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.36) !important;
 }
 
 body .contact-adder-btn,
@@ -234,11 +346,28 @@ body .contact-adder-btn:active:after {
 }
 
 body .contact-adder-btn {
+    width: 28px !important;
+    height: 28px !important;
+    box-sizing: border-box !important;
     background-color: var(--oreui-bg-elevated) !important;
     border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
     box-shadow:
         inset 0 -2px var(--oreui-bevel-bottom),
         inset 1px 1px var(--oreui-specular-tl);
+}
+
+body .pin-collapse-bar {
+    background: var(--oreui-bg-recess) !important;
+    border-top: 1px solid var(--oreui-border-outer) !important;
+    box-shadow: inset 0 1px 0 var(--oreui-divider-highlight) !important;
+}
+
+body .pin-collapse-bar:hover:before {
+    background: var(--oreui-bg-hover) !important;
+}
+
+body .pin-collapse-bar__text {
+    color: var(--oreui-text-secondary) !important;
 }
 
 body .recent-contact .list-item,
@@ -321,6 +450,11 @@ body .recent-contact-item .summary-bubble .q-badge-text {
     font-weight: 700 !important;
     font-variant-numeric: tabular-nums;
     line-height: 1 !important;
+}
+
+body .recent-contact-item.narrow-list-mode .q-badge__grey {
+    background: var(--oreui-badge-grey-bg) !important;
+    color: #FFFFFF !important;
 }
 `);
     }

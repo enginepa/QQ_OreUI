@@ -90,7 +90,8 @@ export default definePlugin({
             'getMeta',
             () => ({
                 ...UPSTREAM_META,
-                version: ctx.version || UPSTREAM_META.version,
+                version: UPSTREAM_META.version,
+                cloverVersion: ctx.version,
                 qqVersion: ctx.qqVersion,
                 platform: ctx.env.platform,
                 mode: ctx.env.mode,
