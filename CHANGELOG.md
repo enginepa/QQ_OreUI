@@ -2,6 +2,13 @@
 
 本项目遵循 [语义化版本 (Semantic Versioning)](https://semver.org/lang/zh-CN/)。
 
+## [0.1.7] - 2026-12-09
+
+### 修复
+
+- **输入框内联引用块 OreUI 化**：为 `.chat-input-area .editor-el__reply .reply-inline` 去除圆角，补充 OreUI 深岩灰卡片底、黑边、`4px` 绿色强调色左边框及内部图片/文件缩略图去圆角。
+- **侧边栏邮件图标红点位置与尺寸修正**：重置 `.sidebar .item-mail__activator-wrapper` 内边距与 `.item-mail__badge .q-badge-sub` 右上角偏移，并将红点尺寸统一为 `6×6px`，解决红点落在信封图标正中央偏大的问题。
+
 ## [0.1.6] - 2026-12-09
 
 基于 8 张设置子页面、未读角标与多行输入框实机截图反馈的全面补全与体验修复。

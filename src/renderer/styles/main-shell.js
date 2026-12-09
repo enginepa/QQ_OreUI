@@ -98,6 +98,24 @@ body .sidebar .nav .nav-item .icon-item {
     justify-content: center !important;
 }
 
+body .sidebar .item-mail__activator-wrapper {
+    padding: 0 !important;
+}
+
+body .sidebar .item-mail__badge .q-badge-sub {
+    right: 3px !important;
+    top: 3px !important;
+    left: auto !important;
+    margin-top: 0 !important;
+    transform: none !important;
+}
+
+body .sidebar .item-mail__badge .q-badge-dot,
+body .sidebar .item-mail__badge .q-badge-dot__large {
+    width: 6px !important;
+    height: 6px !important;
+}
+
 body .nav .nav-item,
 body .func-menu .func-menu__item,
 body .sidebar-promo {

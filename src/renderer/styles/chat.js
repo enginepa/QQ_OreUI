@@ -373,6 +373,23 @@ body .chat-input-area .ExEditor-qq-msg-editor.is-empty {
     overflow-y: hidden !important;
 }
 
+/* 输入框内联引用预览块 (.editor-el__reply .reply-inline) */
+body .chat-input-area .editor-el__reply .reply-inline {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-card) !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    border-left: 4px solid var(--oreui-accent-bright) !important;
+    color: var(--oreui-text-secondary) !important;
+    box-shadow: inset 0 -2px var(--oreui-bevel-bottom);
+    padding: 6px 10px !important;
+}
+
+body .chat-input-area .editor-el__reply--pic,
+body .chat-input-area .editor-el__reply--video-thumb,
+body .chat-input-area .editor-el__reply--file .file-info .file-icon {
+    border-radius: 0 !important;
+}
+
 body .chat-input-area .msg-input::-webkit-scrollbar,
 body .chat-input-area .ExEditor-qq-msg-editor.is-empty::-webkit-scrollbar,
 body .chat-input-area .msg-input:has(.ExEditor-qq-msg-editor.is-empty) .q-scroll-view::-webkit-scrollbar {
