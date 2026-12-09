@@ -2,6 +2,15 @@
 
 本项目遵循 [语义化版本 (Semantic Versioning)](https://semver.org/lang/zh-CN/)。
 
+## [0.1.8] - 2026-12-09
+
+### 修复与优化
+
+- **修复发送下拉箭头禁用鼠标指针**：将 `cursor: not-allowed` 从整块 `.send-btn-wrap:has(.send--disabled)` 收窄到 `.send--disabled` 本体，并为 `.send-setting__wrapper` 显式设置 `cursor: pointer`，悬停右侧下拉箭头不再误显禁用光标。
+- **提升消息时间胶囊可读性**：将聊天中轴时间胶囊（`.message__timestamp .babble`）从 `OreUI Seven` 切换为清晰正文字体 `--oreui-font-ui` + `tabular-nums` + 微调字距，解决 `16:21` 等小号数字易混淆问题。
+- **戳一戳 / 灰色系统提示条 OreUI 化**：统一接管 `.gray-tip-message .babble`、`.chat-msg-area__vlist .babble` 与 `.gray-tip-action-sidebar-wrapper` 为方正深岩灰 OreUI 提示条。
+- **文件消息卡片与侧边快捷按钮 OreUI 化**：排除纯文件包裹对普通气泡的干扰，将 `.normal-file` 与 `.file-message__multi-pic` 改造为方正石砖卡片（`2px` 像素黑边 + 左侧 `4px` 强调色标识条 + 3D 倒角阴影），并将旁边 `.file-container-action`（`≡` / 文件夹）圆形按钮转为方正 OreUI 小按钮。
+
 ## [0.1.7] - 2026-12-09
 
 ### 修复

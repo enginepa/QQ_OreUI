@@ -18,7 +18,9 @@ export function buildChatCss(config) {
         ':not(:has(.mix-message__container--lottie-face))' +
         ':not(:has(.mix-message__container--market-face))' +
         ':not(:has(.mix-message__container--pic))' +
-        ':not(:has(.mix-message__container--struct-markdown))';
+        ':not(:has(.mix-message__container--struct-markdown))' +
+        ':not(:has(.normal-file))' +
+        ':not(:has(.file-element))';
 
     return `
 /* ==================== 聊天窗口底色与顶栏 ==================== */
@@ -61,17 +63,34 @@ body .message-container .message-container__avatar {
 }
 
 body .message__timestamp {
-    font-family: var(--oreui-font-sub);
+    font-family: var(--oreui-font-ui);
+}
+
+body .chat-msg-area__vlist .babble,
+body .message__timestamp .babble,
+body .gray-tip-message .babble,
+body .gray-tip-message__inner.babble {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-card) !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    color: var(--oreui-text-secondary) !important;
+    box-shadow: inset 0 -2px var(--oreui-bevel-bottom) !important;
+    padding: 3px 10px !important;
 }
 
 body .message__timestamp .babble {
+    font-family: var(--oreui-font-ui) !important;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 2px 8px !important;
+}
+
+body .gray-tip-message__inner:hover,
+body .gray-tip-message__inner:has(.gray-tip-action-sidebar-wrapper):hover,
+body .gray-tip-message__inner:has(.gray-tip-action-sidebar-wrapper):hover .gray-tip-action-sidebar-wrapper,
+body .gray-tip-action-sidebar-wrapper {
     border-radius: 0 !important;
-    background-color: var(--oreui-bg-elevated) !important;
-    border: 1px solid var(--oreui-border-outer);
-    color: var(--oreui-text-secondary) !important;
-    font-family: var(--oreui-font-sub);
-    box-shadow: inset 0 -2px var(--oreui-bevel-bottom);
-    padding: 2px 8px;
 }
 
 body .message-container .user-name .send-time,
@@ -143,10 +162,67 @@ body .market-face-element {
 /* 消息内引用块 / 卡片 / 代码块统一去圆角 */
 body .msg-content-container .reply-element,
 body .msg-content-container .forward-msg,
-body .msg-content-container .file-element,
 body .msg-content-container .ark-view-message {
     border-radius: 0 !important;
     border-left: 4px solid var(--oreui-accent-bright);
+}
+
+/* ==================== 聊天文件消息卡片 (.normal-file) 与侧边快捷按钮 ==================== */
+body .chat-msg-area__vlist .msg-content-container:has(.normal-file),
+body .chat-msg-area__vlist .msg-content-container:has(.file-element) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+body .normal-file,
+body .file-message__multi-pic {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-card) !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    border-left: 4px solid var(--oreui-accent-bright) !important;
+    box-shadow:
+        inset 0 calc(-1 * var(--oreui-shadow-depth) + 1px) var(--oreui-bevel-bottom),
+        inset 2px 2px var(--oreui-specular-tl) !important;
+}
+
+body .normal-file .file-header .file-name {
+    color: var(--oreui-text-primary) !important;
+}
+
+body .normal-file .file-info {
+    color: var(--oreui-text-muted) !important;
+}
+
+body .normal-file .file-header .file-icon,
+body .normal-file .file-info .online,
+body .normal-file .file-progress-new,
+body .normal-file .file-progress-new:after {
+    border-radius: 0 !important;
+}
+
+body .file-container-action,
+body .message-file-action > *,
+body .message-container:has(.normal-file) .message-content__wrapper > div:not(.msg-content-container) [class*="action"],
+body .message-container:has(.file-element) .message-content__wrapper > div:not(.msg-content-container) [class*="action"] {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-card) !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    box-shadow:
+        inset 0 -2px var(--oreui-bevel-bottom),
+        inset 1px 1px var(--oreui-specular-tl) !important;
+    color: var(--oreui-icon-primary) !important;
+}
+
+body .file-container-action:hover,
+body .message-file-action > *:hover {
+    background-color: var(--oreui-bg-hover) !important;
+}
+
+body .file-container-action:active,
+body .message-file-action > *:active {
+    background-color: var(--oreui-bg-pressed) !important;
 }
 
 /* ==================== 聊天系统提示条与悬浮提醒 ==================== */
@@ -434,7 +510,11 @@ body .chat-input-area .operation .send-btn-wrap:has(.send--disabled) {
     box-shadow:
         inset 0 -3px #313233,
         inset 2px 2px rgba(255, 255, 255, 0.16) !important;
-    cursor: not-allowed;
+}
+
+body .chat-input-area .operation .send-btn-wrap .send-setting__wrapper,
+body .chat-input-area .operation .send-btn-wrap .send-setting__wrapper * {
+    cursor: pointer !important;
 }
 
 body .chat-input-area .operation .send-btn-wrap:has(.send--disabled) .send-setting__wrapper {
@@ -460,6 +540,7 @@ body .chat-input-area .operation .send {
 body .chat-input-area .operation .send--disabled {
     opacity: 0.92 !important;
     color: #E6E8EB !important;
+    cursor: not-allowed !important;
 }
 
 body .chat-input-area .operation .send .send-msg {
