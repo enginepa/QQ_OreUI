@@ -2,6 +2,24 @@
 
 本项目遵循 [语义化版本 (Semantic Versioning)](https://semver.org/lang/zh-CN/)。
 
+## [0.2.1] - 2026-12-09
+
+针对 v0.2.0 实际运行截图反馈的 4 处细节观感与布局违和进行专项打磨与修复。
+
+### 修复与优化
+
+- **消除群通知卡片「框套框」视觉叠加**（`profile-and-contacts.js`）：
+  - 为 `.sys-notify-card` 内嵌套的 `.list-item` / `.list-item__container` / `.list-item__content` 重置透明背景与无阴影，屏蔽通用列表悬停块穿透干扰，并将统一悬停反馈收敛到 `.sys-notify-card:hover`。
+- **修正左侧主栏邮件红点与 Tooltip 遮挡**（`main-shell.js`）：
+  - 将 `.sidebar .item-mail__badge .q-badge-sub` 定位微调为 `top: -4px; right: -4px;` 并清除内部 `.q-badge-dot` 原生 `margin-top: 4px`，使未读红点贴在信封右上外缘而非压在图标正中；
+  - 为 `.sidebar .q-tooltips__content` 与 `.sidebar-tooltips__content` 增加 `margin-left: 8px`，避免未读提示框遮住图标右侧边缘。
+- **全面打磨「好友管理器」侧边栏与表格行内控件**（`profile-and-contacts.js`）：
+  - 统一 `.contact-management .sidebar` 像素分割线、去除 `.category-item` 选中胶囊圆角并应用 OreUI 绿色左标识条，同时方正化 `.contact-table` 与底部 `.action__icon`；
+  - 将「分组」列 `.category-col--close .q-pulldown-menu-button` 在默认闭合态收敛为融入表格的通透样式，仅在悬停或展开时显现深色 OreUI 像素下拉框，并修正闭合态备注输入框 `.remark-col__input--close.q-input` 的无边框融合效果。
+- **修复无标题弹窗（如「更多功能」）顶部空灰条问题**（`controls.js`、`media-and-dialogs.js`）：
+  - 将 `body .q-dialog-main .q-dialog-header` 默认改为透明无边框，仅在通过 `:has(.q-dialog-window-title, .title, h1, h2, h3, h4)` 确认存在标题元素时才渲染高台顶栏；
+  - 方正化 `.q-dialog-close` 关闭按钮并配红色悬停态，同时为 `.nav-manage-dialog` 底部栏补充像素分隔线并移除顶部半透明渐变遮罩。
+
 ## [0.2.0] - 2026-12-09
 
 按功能域对 QQNT 客户端样式进行全量类名与规则测绘后的一次性集中扩展，覆盖剩余 4 大界面区域与浅色模式完整适配。

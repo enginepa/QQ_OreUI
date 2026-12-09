@@ -127,6 +127,19 @@ body .nav-manage-dialog.q-dialog-main .nav-manage-item {
     box-shadow: inset 0 -2px var(--oreui-bevel-bottom);
 }
 
+body .nav-manage-dialog.q-dialog-main .nav-manage-item:hover {
+    background: var(--oreui-bg-hover) !important;
+}
+
+body .nav-manage-dialog.q-dialog-main .q-dialog-footer {
+    background-color: var(--oreui-bg-panel) !important;
+    border-top: 2px solid var(--oreui-border-outer);
+}
+
+body .nav-manage-dialog.q-dialog-main .q-dialog-footer:before {
+    display: none !important;
+}
+
 body .selector-dialog .selector,
 body .selector-dialog .selector .list-item,
 body .invite-group-with-msgs-aio,

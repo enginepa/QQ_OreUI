@@ -310,12 +310,32 @@ body .q-float-card {
         0 6px 0 rgba(0, 0, 0, 0.36) !important;
 }
 
-body .q-dialog-main .q-dialog-header,
+body .q-dialog-main .q-dialog-header {
+    background-color: transparent !important;
+    border-bottom: none;
+    box-shadow: none;
+    font-family: var(--oreui-font-sub);
+}
+
+body .q-dialog-main .q-dialog-header:has(.q-dialog-window-title),
+body .q-dialog-main .q-dialog-header:has(.title, h1, h2, h3, h4),
 body .q-popup__header {
     background-color: var(--oreui-bg-elevated) !important;
     border-bottom: 2px solid var(--oreui-border-outer);
     box-shadow: inset 2px 2px var(--oreui-specular-tl);
     font-family: var(--oreui-font-sub);
+}
+
+body .q-dialog-main .q-dialog-close {
+    border-radius: 0 !important;
+    border: 1px solid transparent;
+    transition: background-color 0.08s ease, border-color 0.08s ease;
+}
+
+body .q-dialog-main .q-dialog-close:hover {
+    background-color: #CA3636 !important;
+    border-color: var(--oreui-border-outer) !important;
+    color: #FFFFFF !important;
 }
 
 body .q-toast-item {

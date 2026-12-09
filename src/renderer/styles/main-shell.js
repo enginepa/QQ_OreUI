@@ -103,10 +103,10 @@ body .sidebar .item-mail__activator-wrapper {
 }
 
 body .sidebar .item-mail__badge .q-badge-sub {
-    right: 3px !important;
-    top: 3px !important;
+    right: -4px !important;
+    top: -4px !important;
     left: auto !important;
-    margin-top: 0 !important;
+    margin: 0 !important;
     transform: none !important;
 }
 
@@ -114,6 +114,12 @@ body .sidebar .item-mail__badge .q-badge-dot,
 body .sidebar .item-mail__badge .q-badge-dot__large {
     width: 6px !important;
     height: 6px !important;
+    margin: 0 !important;
+}
+
+body .sidebar .q-tooltips__content,
+body .sidebar .sidebar-tooltips__content {
+    margin-left: 8px !important;
 }
 
 body .nav .nav-item,

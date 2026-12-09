@@ -214,6 +214,86 @@ body .form-modal.category-adder {
     border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
 }
 
+/* ==================== 5.1 好友管理器 (.contact-management) ==================== */
+body .contact-management .sidebar {
+    background-color: var(--oreui-bg-sidebar) !important;
+    border-right: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    box-shadow: inset -2px 0 var(--oreui-bevel-bottom);
+}
+
+body .contact-management .sidebar .category-item {
+    border-radius: 0 !important;
+    border: 1px solid transparent;
+    transition: background-color 0.08s ease, border-color 0.08s ease;
+}
+
+body .contact-management .sidebar .category-item:hover {
+    background: var(--oreui-bg-hover) !important;
+    border-color: var(--oreui-border-outer);
+}
+
+body .contact-management .sidebar .category-item--selected {
+    background: var(--oreui-bg-active) !important;
+    border-color: var(--oreui-border-outer) !important;
+    box-shadow:
+        inset 4px 0 0 var(--oreui-accent-bright),
+        inset 0 -2px var(--oreui-bevel-bottom) !important;
+}
+
+body .contact-management .contact-table {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-panel) !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+}
+
+body .contact-management .action__icon,
+body .contact-management .form-item-category .option-list {
+    border-radius: 0 !important;
+}
+
+body .category-col--close .q-pulldown-menu-button {
+    min-height: 28px !important;
+    padding: 3px 8px !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    color: var(--oreui-text-primary) !important;
+}
+
+body .category-col:hover .q-pulldown-menu-button,
+body .category-col:not(.category-col--close) .q-pulldown-menu-button {
+    min-height: 28px !important;
+    padding: 3px 8px !important;
+    background-color: var(--oreui-bg-card) !important;
+    border: 1px solid var(--oreui-border-outer) !important;
+    box-shadow: inset 0 -2px var(--oreui-bevel-bottom) !important;
+    color: var(--oreui-text-primary) !important;
+}
+
+body .category-col .q-pulldown-menu-button .content {
+    color: var(--oreui-text-primary) !important;
+}
+
+body .category-col .q-pulldown-menu-button .icon,
+body .category-col .q-pulldown-menu-button .icon svg,
+body .category-col .q-pulldown-menu-button .q-svg-icon,
+body .category-col .q-pulldown-menu-button .q-icon {
+    color: var(--oreui-icon-secondary) !important;
+    fill: var(--oreui-icon-secondary) !important;
+}
+
+body .category-col:hover .q-pulldown-menu-button .q-icon,
+body .category-col:hover .q-pulldown-menu-button .icon svg {
+    color: var(--oreui-icon-primary) !important;
+    fill: var(--oreui-icon-primary) !important;
+}
+
+body .remark-col__input--close.q-input {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
 /* ==================== 6. 新朋友 / 群通知与加好友检索面板 ==================== */
 body .sys-notify-card {
     border-radius: 0 !important;
@@ -222,6 +302,23 @@ body .sys-notify-card {
     box-shadow:
         inset 0 2px var(--oreui-specular-tl),
         inset 0 -2px var(--oreui-bevel-bottom) !important;
+    transition: background-color 0.08s ease;
+}
+
+body .sys-notify-card:hover {
+    background-color: var(--oreui-bg-hover) !important;
+}
+
+body .sys-notify-card .list-item,
+body .sys-notify-card .list-item .list-item__container,
+body .sys-notify-card .list-item .list-item__container:before,
+body .sys-notify-card .list-item .list-item__container:hover:before,
+body .sys-notify-card .list-item .list-item__container .list-item__content,
+body .sys-notify-card .list-item .list-item__container .list-item__content:hover,
+body .sys-notify-card .list-item .list-item__container .list-item__content:active,
+body .sys-notify-card .list-item--selected .list-item__content {
+    background: transparent !important;
+    box-shadow: none !important;
 }
 
 body .sys-notify__scroll-host .wrap,
