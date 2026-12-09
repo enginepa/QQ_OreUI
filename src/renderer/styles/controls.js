@@ -322,6 +322,29 @@ body .q-badge-text {
     border: 1px solid var(--oreui-border-outer);
 }
 
+/* ==================== 通用窗口标题栏控制按钮 (.window-control-area) ==================== */
+body .window-control-area > div {
+    border-radius: 0 !important;
+    border: 1px solid transparent;
+    transition: background-color 0.08s ease, border-color 0.08s ease;
+}
+
+body .window-control-area > div:hover {
+    background-color: var(--oreui-bg-hover) !important;
+    border-color: var(--oreui-border-outer);
+}
+
+body .window-control-area > div:active {
+    background-color: var(--oreui-bg-pressed) !important;
+}
+
+body .window-control-area > div.close:hover,
+body .window-control-area > div.close:active {
+    background-color: #CA3636 !important;
+    border-color: var(--oreui-border-outer) !important;
+    color: #FFFFFF !important;
+}
+
 /* ==================== OreUI 像素风滚动条 ==================== */
 body .scrollbar-hover::-webkit-scrollbar,
 body .q-scroll-view::-webkit-scrollbar,

@@ -54,11 +54,18 @@ body .sidebar {
 }
 
 body .sidebar .sidebar__avatar .avatar,
+body .sidebar .sidebar__avatar .avatar img,
 body .sidebar .sidebar__avatar img,
-body .online-avatar {
+body .online-avatar,
+body .online-avatar img {
     border-radius: 2px !important;
-    border: 2px solid var(--oreui-border-outer);
+}
+
+body .sidebar .sidebar__avatar .avatar,
+body .online-avatar {
+    border: 2px solid var(--oreui-border-outer) !important;
     box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    overflow: hidden;
 }
 
 body .nav .nav-item,
@@ -151,9 +158,14 @@ body .list-item .list-item__container .list-item__content.active {
 }
 
 body .list-item .list-item__avatar .avatar,
+body .list-item .list-item__avatar .avatar img,
 body .list-item .list-item__avatar img {
     border-radius: 2px !important;
-    border: 2px solid var(--oreui-border-outer);
+}
+
+body .list-item .list-item__avatar .avatar {
+    border: 2px solid var(--oreui-border-outer) !important;
+    overflow: hidden;
 }
 
 body .list-item .list-item__title .main-info {

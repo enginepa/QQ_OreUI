@@ -13,6 +13,13 @@
 export function buildChatCss(config) {
     if (!config.enabled || !config.chatBubbleStyle) return '';
 
+    const PLAIN_BUBBLE_EXCLUSIONS =
+        ':not(.container--personalization)' +
+        ':not(:has(.mix-message__container--lottie-face))' +
+        ':not(:has(.mix-message__container--market-face))' +
+        ':not(:has(.mix-message__container--pic))' +
+        ':not(:has(.mix-message__container--struct-markdown))';
+
     return `
 /* ==================== 聊天窗口底色与顶栏 ==================== */
 body .aio,
@@ -37,10 +44,32 @@ body .panel-header.chat-header-native .chat-header__title {
 }
 
 /* ==================== 消息头像、昵称、时间戳与群头衔 ==================== */
-body .message-container .avatar-span .avatar {
+body .message-container .avatar-span .avatar,
+body .message-container .message-container__avatar,
+body .message-container .avatar-span .avatar img,
+body .message-container .message-container__avatar img {
     border-radius: 2px !important;
-    border: 2px solid var(--oreui-border-outer);
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+body .message-container .avatar-span .avatar,
+body .message-container .message-container__avatar {
+    border: 2px solid var(--oreui-border-outer) !important;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+}
+
+body .message__timestamp {
+    font-family: var(--oreui-font-sub);
+}
+
+body .message__timestamp .babble {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-elevated) !important;
+    border: 1px solid var(--oreui-border-outer);
+    color: var(--oreui-text-secondary) !important;
+    font-family: var(--oreui-font-sub);
+    box-shadow: inset 0 -2px var(--oreui-bevel-bottom);
+    padding: 2px 8px;
 }
 
 body .message-container .user-name .send-time,
@@ -57,15 +86,15 @@ body .message-container .user-name .group-member-label {
 }
 
 /* ==================== 消息气泡：OreUI 像素边框与立体倒角 ==================== */
-body .chat-msg-area__vlist .msg-content-container:not(:has(.mix-message__container--lottie-face)),
-body .message-container .message-content__wrapper .msg-content-container:not(:has(.mix-message__container--lottie-face)) {
+body .chat-msg-area__vlist .msg-content-container${PLAIN_BUBBLE_EXCLUSIONS},
+body .message-container .message-content__wrapper .msg-content-container${PLAIN_BUBBLE_EXCLUSIONS} {
     border-radius: 0 !important;
     border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
 }
 
-body[is-base-theme="true"] .chat-msg-area__vlist .msg-content-container.container--self:not(:has(.mix-message__container--lottie-face)),
-body[is-simple-theme="true"] .chat-msg-area__vlist .msg-content-container.container--self:not(:has(.mix-message__container--lottie-face)),
-body .chat-msg-area__vlist .msg-content-container.container--self:not(:has(.mix-message__container--lottie-face)) {
+body[is-base-theme="true"] .chat-msg-area__vlist .msg-content-container.container--self${PLAIN_BUBBLE_EXCLUSIONS},
+body[is-simple-theme="true"] .chat-msg-area__vlist .msg-content-container.container--self${PLAIN_BUBBLE_EXCLUSIONS},
+body .chat-msg-area__vlist .msg-content-container.container--self${PLAIN_BUBBLE_EXCLUSIONS} {
     background: var(--oreui-bubble-self-bg) !important;
     color: var(--oreui-bubble-self-text) !important;
     box-shadow:
@@ -74,13 +103,13 @@ body .chat-msg-area__vlist .msg-content-container.container--self:not(:has(.mix-
         inset -2px calc(-1 * var(--oreui-shadow-depth)) rgba(255, 255, 255, 0.12) !important;
 }
 
-body .chat-msg-area__vlist .msg-content-container.container--self .message-content,
-body .chat-msg-area__vlist .msg-content-container.container--self .text-element,
-body .chat-msg-area__vlist .msg-content-container.container--self .text-normal {
+body .chat-msg-area__vlist .msg-content-container.container--self${PLAIN_BUBBLE_EXCLUSIONS} .message-content,
+body .chat-msg-area__vlist .msg-content-container.container--self${PLAIN_BUBBLE_EXCLUSIONS} .text-element,
+body .chat-msg-area__vlist .msg-content-container.container--self${PLAIN_BUBBLE_EXCLUSIONS} .text-normal {
     color: var(--oreui-bubble-self-text) !important;
 }
 
-body .chat-msg-area__vlist .msg-content-container.container--others:not(:has(.mix-message__container--lottie-face)) {
+body .chat-msg-area__vlist .msg-content-container.container--others${PLAIN_BUBBLE_EXCLUSIONS} {
     background: var(--oreui-bubble-other-bg) !important;
     color: var(--oreui-bubble-other-text) !important;
     box-shadow:
@@ -89,8 +118,23 @@ body .chat-msg-area__vlist .msg-content-container.container--others:not(:has(.mi
         inset -2px calc(-1 * var(--oreui-shadow-depth)) var(--oreui-specular-br) !important;
 }
 
-body .chat-msg-area__vlist .msg-content-container.container--others .message-content {
+body .chat-msg-area__vlist .msg-content-container.container--others${PLAIN_BUBBLE_EXCLUSIONS} .message-content {
     color: var(--oreui-bubble-other-text);
+}
+
+/* 个性装扮气泡与纯图片 / 表情包保持透明背景与原始前景文字 */
+body .chat-msg-area__vlist .msg-content-container.container--personalization,
+body .chat-msg-area__vlist .msg-content-container:has(.mix-message__container--lottie-face),
+body .chat-msg-area__vlist .msg-content-container:has(.mix-message__container--market-face),
+body .chat-msg-area__vlist .msg-content-container:has(.mix-message__container--pic) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body .pic-element,
+body .market-face-element {
+    border-radius: 0 !important;
 }
 
 /* 消息内引用块 / 卡片 / 代码块统一去圆角 */
@@ -158,6 +202,11 @@ body .chat-input-area [contenteditable="true"] {
 }
 
 body .chat-input-area .operation .send-btn-wrap {
+    height: 32px !important;
+    box-sizing: border-box !important;
+    display: inline-flex;
+    align-items: center;
+    padding-bottom: 2px;
     border-radius: 0 !important;
     background-color: var(--oreui-accent) !important;
     border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
@@ -166,6 +215,14 @@ body .chat-input-area .operation .send-btn-wrap {
         inset 2px 2px rgba(255, 255, 255, 0.24),
         inset -2px calc(-1 * var(--oreui-shadow-depth) - 2px) rgba(255, 255, 255, 0.12) !important;
     transition: background-color 0.08s ease, transform 0.06s ease;
+}
+
+body .chat-input-area .operation .send-btn-wrap:has(.send--disabled) {
+    background-color: #58585A !important;
+    box-shadow:
+        inset 0 -3px #313233,
+        inset 2px 2px rgba(255, 255, 255, 0.14) !important;
+    cursor: not-allowed;
 }
 
 body .chat-input-area .operation .send-btn-wrap:hover:not(:has(.send--disabled)) {
@@ -181,6 +238,16 @@ body .chat-input-area .operation .send-btn-wrap:active:not(:has(.send--disabled)
 body .chat-input-area .operation .send {
     font-family: var(--oreui-font-ui);
     font-weight: 700;
+}
+
+body .chat-input-area .operation .send--disabled {
+    opacity: 0.72 !important;
+    color: #D0D1D4 !important;
+}
+
+body .chat-input-area .operation .send .send-msg {
+    padding: 0 !important;
+    line-height: 1;
 }
 `;
 }

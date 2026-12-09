@@ -9,7 +9,7 @@ export const CONFIG_CHANNEL = 'qq-oreui:config-sync';
 
 export const UPSTREAM_META = Object.freeze({
     pluginName: PLUGIN_ID,
-    version: '0.1.0',
+    version: '0.1.1',
     upstreamAuthor: 'Spectrollay',
     upstreamRepo: 'https://github.com/Spectrollay-OreUI/OreUI',
     licenseName: 'MIT License',

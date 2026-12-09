@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本 (Semantic Versioning)](https://semver.org/lang/zh-CN/)。
 
+## [0.1.1] - 2026-12-09
+
+基于桌面端 QQNT 实机截图反馈的视觉细节修复与打磨版本。
+
+### 修复与优化
+
+- **个性装扮气泡修复**：排除 `.container--personalization` 气泡的 OreUI 底色与强制白字覆盖，保留装扮气泡原有背景与前景色，避免浅色装扮气泡文字隐身与背景重叠。
+- **纯图片与表情包透明保护**：排除 `.mix-message__container--pic`、`.mix-message__container--market-face`、`.mix-message__container--lottie-face` 与 `.mix-message__container--struct-markdown` 的外框底色与边框，去除 `.pic-element` / `.market-face-element` 圆角。
+- **消息时间胶囊 OreUI 化**：将聊天消息区中间时间戳（`.message__timestamp .babble`）改造为方正像素边框卡片与底部内阴影风格，并应用 `OreUI Seven` 字体。
+- **方形像素头像补全**：补全 `.message-container__avatar` 及头像内部 `<img>` 的 `2px` 像素圆角与 `2px` 边框，统一聊天区、侧边栏与会话列表的方框头像质感。
+- **底部按钮对齐与禁用态对比度**：统一 `.send-btn-wrap` 高度（`32px`）与「关闭」按钮对齐，并为禁用态（`.send--disabled`）补充石砖灰凹陷按钮样式与清晰文字对比度。
+- **独立窗口标题栏控制按钮**：将 `.window-control-area > div` 的 OreUI 方正悬停与关闭按钮红底规则提升至通用控件层，覆盖独立聊天窗口与设置窗口。
+
 ## [0.1.0] - 2026-12-09
 
 首次发行版本：将 Minecraft **OreUI** 视觉语言、像素质感边框、字体与交互音效移植至桌面端 QQNT 的 **CloverNT** ESM JavaScript 插件。
