@@ -1,0 +1,361 @@
+/*
+ * Copyright (c) 2026 Engine
+ * Based on Spectrollay-OreUI/OreUI (https://github.com/Spectrollay-OreUI/OreUI)
+ * Copyright (c) 2023 Spectrollay - MIT License
+ */
+
+/**
+ * 移植 OreUI 通用交互控件（按钮、开关、复选框、输入框、下拉菜单、右键菜单、弹窗、Toast、滚动条）。
+ * 选择器直接贴合 QQNT pcqqkit 与渲染层 DOM 结构。
+ * @param {import('../../shared/defaults.js').DEFAULT_CONFIG} config
+ * @returns {string}
+ */
+export function buildControlsCss(config) {
+    if (!config.enabled || !config.controlsStyle) return '';
+
+    return `
+/* ==================== OreUI 按钮 (.q-button) ==================== */
+body .q-button {
+    border-radius: 0 !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    font-family: var(--oreui-font-ui);
+    font-weight: 600;
+    padding-bottom: calc(5px + var(--oreui-shadow-depth) / 2);
+    transition: background-color 0.08s ease, transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+body .q-button--primary {
+    background-color: var(--oreui-accent) !important;
+    border-color: var(--oreui-border-outer) !important;
+    color: var(--oreui-accent-text) !important;
+    box-shadow:
+        inset 0 calc(-1 * var(--oreui-shadow-depth)) var(--oreui-accent-pressed),
+        inset 2px 2px rgba(255, 255, 255, 0.24),
+        inset -2px calc(-1 * var(--oreui-shadow-depth) - 2px) rgba(255, 255, 255, 0.12) !important;
+}
+
+body .q-button--primary:hover:not([aria-disabled="true"]):not(:disabled) {
+    background-color: var(--oreui-accent-hover) !important;
+    box-shadow:
+        inset 0 calc(-1 * var(--oreui-shadow-depth)) var(--oreui-accent-pressed),
+        inset 2px 2px rgba(255, 255, 255, 0.36),
+        inset -2px calc(-1 * var(--oreui-shadow-depth) - 2px) rgba(255, 255, 255, 0.22) !important;
+}
+
+body .q-button--primary:active:not([aria-disabled="true"]):not(:disabled) {
+    background-color: var(--oreui-accent-pressed) !important;
+    transform: translateY(2px);
+    box-shadow:
+        inset 2px 2px rgba(255, 255, 255, 0.28),
+        inset -2px -2px rgba(255, 255, 255, 0.16) !important;
+}
+
+body .q-button--secondary {
+    background-color: var(--oreui-secondary-bg) !important;
+    border-color: var(--oreui-border-outer) !important;
+    color: var(--oreui-secondary-text) !important;
+    box-shadow:
+        inset 0 calc(-1 * var(--oreui-shadow-depth)) var(--oreui-secondary-shadow),
+        inset 2px 2px rgba(255, 255, 255, 0.65),
+        inset -2px calc(-1 * var(--oreui-shadow-depth) - 2px) rgba(255, 255, 255, 0.4) !important;
+}
+
+body .q-button--secondary:hover:not([aria-disabled="true"]):not(:disabled) {
+    background-color: var(--oreui-secondary-hover) !important;
+    box-shadow:
+        inset 0 calc(-1 * var(--oreui-shadow-depth)) var(--oreui-secondary-shadow),
+        inset 2px 2px rgba(255, 255, 255, 0.8),
+        inset -2px calc(-1 * var(--oreui-shadow-depth) - 2px) rgba(255, 255, 255, 0.6) !important;
+}
+
+body .q-button--secondary:active:not([aria-disabled="true"]):not(:disabled) {
+    background-color: var(--oreui-secondary-pressed) !important;
+    transform: translateY(2px);
+    box-shadow:
+        inset 2px 2px rgba(255, 255, 255, 0.7),
+        inset -2px -2px rgba(255, 255, 255, 0.45) !important;
+}
+
+body .q-button--error {
+    background-color: #CA3636 !important;
+    border-color: var(--oreui-border-outer) !important;
+    color: #FFFFFF !important;
+    box-shadow:
+        inset 0 calc(-1 * var(--oreui-shadow-depth)) #AD1D1D,
+        inset 2px 2px rgba(255, 255, 255, 0.25),
+        inset -2px calc(-1 * var(--oreui-shadow-depth) - 2px) rgba(255, 255, 255, 0.14) !important;
+}
+
+body .q-button--error:hover:not([aria-disabled="true"]):not(:disabled) {
+    background-color: #C02D2D !important;
+}
+
+body .q-button--error:active:not([aria-disabled="true"]):not(:disabled) {
+    background-color: #AD1D1D !important;
+    transform: translateY(2px);
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.3) !important;
+}
+
+body .q-button[aria-disabled="true"],
+body .q-button:disabled {
+    background-color: #D0D1D4 !important;
+    border-color: #8C8D90 !important;
+    color: #48494A !important;
+    box-shadow: inset 0 -3px #B1B2B5 !important;
+    opacity: 0.85 !important;
+}
+
+/* ==================== OreUI 开关 (.q-switch) ==================== */
+body .q-switch {
+    width: 44px !important;
+    height: 20px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    border: 2px solid var(--oreui-border-outer) !important;
+    background-color: #8C8D90 !important;
+    box-shadow:
+        inset 2px 2px rgba(255, 255, 255, 0.22),
+        inset -2px -2px rgba(255, 255, 255, 0.12) !important;
+    overflow: visible !important;
+    cursor: pointer;
+    transition: background-color 0.12s ease !important;
+}
+
+body .q-switch.is-active {
+    background-color: var(--oreui-accent) !important;
+}
+
+body .q-switch.is-active:hover:not(.is-disabled) {
+    background-color: var(--oreui-accent-hover) !important;
+}
+
+body .q-switch:not(.is-active):hover:not(.is-disabled) {
+    background-color: #A2A3A6 !important;
+}
+
+body .q-switch__handle {
+    position: absolute !important;
+    left: -2px !important;
+    top: -3px !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 0 !important;
+    border: 2px solid var(--oreui-border-outer) !important;
+    background: #D0D1D4 !important;
+    box-shadow:
+        inset 0 -3px #58585A,
+        inset 2px 2px rgba(255, 255, 255, 0.65),
+        inset -2px -5px rgba(255, 255, 255, 0.4) !important;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.1s ease !important;
+}
+
+body .q-switch__handle:before {
+    display: none !important;
+}
+
+body .q-switch.is-active .q-switch__handle {
+    transform: translateX(22px) !important;
+}
+
+body .q-switch:not(.is-disabled):hover .q-switch__handle {
+    background: #E6E8EB !important;
+}
+
+body .q-switch.qq-oreui-bounce .q-switch__handle {
+    animation: qq-oreui-switch-bounce 180ms ease-in-out 1;
+}
+
+@keyframes qq-oreui-switch-bounce {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.08); }
+}
+
+/* ==================== OreUI 复选框 & 单选框 (.q-checkbox / .q-radio) ==================== */
+body .q-checkbox__input {
+    width: 18px !important;
+    height: 18px !important;
+    border-radius: 0 !important;
+    border: 2px solid var(--oreui-border-outer) !important;
+    background-color: #8C8D90 !important;
+    box-shadow:
+        inset 2px 2px rgba(255, 255, 255, 0.2),
+        inset -2px -2px rgba(255, 255, 255, 0.1) !important;
+}
+
+body .q-checkbox:not(.is-disabled):not(.is-checked):hover .q-checkbox__input {
+    background-color: #B1B2B5 !important;
+}
+
+body .q-checkbox.is-checked .q-checkbox__input {
+    background-color: var(--oreui-accent) !important;
+    border-color: var(--oreui-border-outer) !important;
+}
+
+body .q-checkbox.is-checked .q-checkbox__input:hover {
+    background-color: var(--oreui-accent-hover) !important;
+}
+
+body .q-radio__input {
+    border-radius: 0 !important;
+    border: 2px solid var(--oreui-border-outer) !important;
+}
+
+/* ==================== OreUI 输入框 & 搜索框 (.q-input / .q-search) ==================== */
+body .q-input,
+body .q-search,
+body .q-search__input {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-input) !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    box-shadow: inset 0 3px rgba(0, 0, 0, 0.18) !important;
+    color: var(--oreui-text-primary) !important;
+    caret-color: var(--oreui-accent-bright);
+}
+
+body .q-input:focus-within,
+body .q-search:focus-within {
+    border-color: var(--oreui-accent-bright) !important;
+}
+
+/* ==================== OreUI 下拉菜单 & 右键菜单 ==================== */
+body .q-pulldown-menu-button {
+    border-radius: 0 !important;
+    background-color: var(--oreui-secondary-bg) !important;
+    border: 2px solid var(--oreui-border-outer) !important;
+    color: var(--oreui-secondary-text) !important;
+    box-shadow:
+        inset 0 -3px var(--oreui-secondary-shadow),
+        inset 2px 2px rgba(255, 255, 255, 0.6) !important;
+}
+
+body .q-pulldown-menu-button .content,
+body .q-pulldown-menu-button .icon {
+    color: var(--oreui-secondary-text) !important;
+}
+
+body .q-pulldown-menu .q-pulldown-menu-wrapper,
+body .q-pulldown-menu-panel,
+body .q-context-menu,
+body .q-context-sub-menu__container,
+body .q-menu {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-elevated) !important;
+    border: 2px solid var(--oreui-border-outer) !important;
+    box-shadow:
+        inset 2px 2px var(--oreui-specular-tl),
+        inset -2px -2px var(--oreui-specular-br),
+        0 4px 0 rgba(0, 0, 0, 0.32) !important;
+    backdrop-filter: none !important;
+}
+
+body[support-gauss-blur="true"] .q-context-menu:before,
+body[support-gauss-blur="true"] .q-context-sub-menu__container:before {
+    display: none !important;
+}
+
+body .q-pulldown-menu-list-item,
+body .q-context-menu-item {
+    border-radius: 0 !important;
+}
+
+body .q-pulldown-menu-list-item:hover,
+body .q-context-menu-item:hover {
+    background-color: var(--oreui-bg-hover) !important;
+}
+
+body .q-pulldown-menu-list-item.selected {
+    background-color: var(--oreui-accent) !important;
+    color: var(--oreui-accent-text) !important;
+}
+
+/* ==================== OreUI 弹窗 / 浮层 / Toast / Tooltip / Tag ==================== */
+body .q-dialog-main,
+body .q-popup,
+body .q-float-card {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-panel) !important;
+    border: 2px solid var(--oreui-border-outer) !important;
+    box-shadow:
+        inset 2px 2px var(--oreui-specular-tl),
+        0 6px 0 rgba(0, 0, 0, 0.36) !important;
+}
+
+body .q-dialog-main .q-dialog-header,
+body .q-popup__header {
+    background-color: var(--oreui-bg-elevated) !important;
+    border-bottom: 2px solid var(--oreui-border-outer);
+    box-shadow: inset 2px 2px var(--oreui-specular-tl);
+    font-family: var(--oreui-font-sub);
+}
+
+body .q-toast-item {
+    border-radius: 0 !important;
+    background-color: #1F1F1F !important;
+    color: #FFFFFF !important;
+    border: 2px solid #1E1E1F !important;
+    box-shadow:
+        inset 2px 2px rgba(255, 255, 255, 0.16),
+        0 4px 0 rgba(0, 0, 0, 0.4) !important;
+    backdrop-filter: none !important;
+}
+
+body .q-tooltips__content,
+body .q-tooltips-v2,
+body .sidebar-tooltips__content {
+    border-radius: 0 !important;
+    background-color: #1F1F1F !important;
+    color: #FFFFFF !important;
+    border: 2px solid #000000 !important;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+body .q-tag,
+body .q-badge-num,
+body .q-badge-text,
+body .q-tabs-item {
+    border-radius: 0 !important;
+}
+
+body .q-badge-num,
+body .q-badge-text {
+    font-family: var(--oreui-font-display);
+    border: 1px solid var(--oreui-border-outer);
+}
+
+/* ==================== OreUI 像素风滚动条 ==================== */
+body .scrollbar-hover::-webkit-scrollbar,
+body .q-scroll-view::-webkit-scrollbar,
+body .setting-main .wrapper::-webkit-scrollbar,
+body .clovernt-panel::-webkit-scrollbar {
+    display: block !important;
+    width: 12px !important;
+    background: transparent;
+}
+
+body .scrollbar-hover::-webkit-scrollbar-track,
+body .q-scroll-view::-webkit-scrollbar-track,
+body .setting-main .wrapper::-webkit-scrollbar-track,
+body .clovernt-panel::-webkit-scrollbar-track {
+    background-color: rgba(88, 88, 90, 0.35);
+    border-left: 2px solid transparent;
+    border-right: 2px solid transparent;
+}
+
+body .scrollbar-hover::-webkit-scrollbar-thumb,
+body .q-scroll-view::-webkit-scrollbar-thumb,
+body .setting-main .wrapper::-webkit-scrollbar-thumb,
+body .clovernt-panel::-webkit-scrollbar-thumb {
+    border-radius: 0 !important;
+    background-color: #E6E8EB !important;
+    border: 2px solid #1E1E1F !important;
+    box-shadow: inset 0 -3px #58585A !important;
+}
+
+body .scrollbar-hover::-webkit-scrollbar-thumb:hover,
+body .q-scroll-view::-webkit-scrollbar-thumb:hover,
+body .setting-main .wrapper::-webkit-scrollbar-thumb:hover,
+body .clovernt-panel::-webkit-scrollbar-thumb:hover {
+    background-color: #FFFFFF !important;
+}
+`;
+}
