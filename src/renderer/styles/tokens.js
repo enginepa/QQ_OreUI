@@ -76,6 +76,7 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --oreui-bubble-other-bg: #48494A;
     --oreui-bubble-other-shadow: #313233;
     --oreui-bubble-other-text: #FFFFFF;
+    --oreui-tip-text: ${accent.tint};
 
     /* 覆写 QQNT 核心语义令牌 */
     --brand_standard: ${accent.base};
@@ -212,6 +213,7 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --oreui-bubble-other-bg: #FFFFFF;
     --oreui-bubble-other-shadow: #B1B2B5;
     --oreui-bubble-other-text: #1E1E1F;
+    --oreui-tip-text: ${accent.pressed};
 
     /* 覆写 QQNT 核心语义令牌 */
     --brand_standard: ${accent.base};
@@ -354,6 +356,7 @@ html body.q-theme-tokens-dark {
 
     --itbr: 0px;
     --border_radius: 0px;
+    --border-radius: 0px;
 }`;
 
     let themeRules = '';

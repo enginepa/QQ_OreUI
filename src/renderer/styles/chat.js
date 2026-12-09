@@ -159,10 +159,36 @@ body .chat-msg-area__tip--roaming {
     border-radius: 0 !important;
     border: 2px solid var(--oreui-border-outer) !important;
     background-color: var(--oreui-bg-elevated) !important;
-    color: var(--oreui-text-primary) !important;
+    color: var(--oreui-tip-text) !important;
     box-shadow:
         inset 0 -2px var(--oreui-bevel-bottom),
         0 3px 0 rgba(0, 0, 0, 0.3) !important;
+}
+
+body .chat-msg-area__tip--top-btn *,
+body .chat-msg-area__tip--bottom *,
+body .chat-msg-area__tip--roaming * {
+    color: var(--oreui-tip-text) !important;
+}
+
+/* ==================== 表情联想浮条 (.sticker-bar) ==================== */
+body .sticker-bar {
+    border-radius: 0 !important;
+    background: var(--oreui-bg-panel) !important;
+    border: 2px solid var(--oreui-border-outer) !important;
+    box-shadow:
+        inset 2px 2px var(--oreui-specular-tl),
+        0 4px 0 rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: none !important;
+    padding: 0 6px;
+}
+
+body .sticker-bar-arrow {
+    border-radius: 0 !important;
+}
+
+body .sticker-bar-arrow:empty {
+    display: none !important;
 }
 
 /* ==================== 底部输入框、工具栏与发送按钮 ==================== */
@@ -183,17 +209,51 @@ body .chat-func-bar .bar-icon:hover {
     border-color: var(--oreui-border-outer);
 }
 
+${config.embeddedSendButtons ? `
 body .chat-input-area .msg-input {
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    box-sizing: border-box !important;
+    background-color: var(--oreui-bg-input);
+    border: var(--oreui-border-width) solid var(--oreui-border-outer);
+    border-bottom: none !important;
+    box-shadow: inset 0 3px rgba(0, 0, 0, 0.16);
+    margin: 6px 12px 0 !important;
+    padding: 6px 8px 4px !important;
+}
+
+body .chat-input-area .operation {
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    margin: 0 12px 10px !important;
+    height: 44px !important;
+    padding: 0 8px 6px !important;
+    box-sizing: border-box !important;
+    background-color: var(--oreui-bg-input) !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer);
+    border-top: none !important;
+}
+
+body .chat-input-area:has(.msg-input:focus-within) .msg-input,
+body .chat-input-area:has(.msg-input:focus-within) .operation {
+    border-color: var(--oreui-accent-bright) !important;
+}
+` : `
+body .chat-input-area .msg-input {
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    box-sizing: border-box !important;
     background-color: var(--oreui-bg-input);
     border: var(--oreui-border-width) solid var(--oreui-border-outer);
     box-shadow: inset 0 3px rgba(0, 0, 0, 0.16);
-    margin: 6px 16px 0;
-    padding: 4px 6px;
+    margin: 6px 12px 0 !important;
+    padding: 6px 8px !important;
 }
 
 body .chat-input-area .msg-input:focus-within {
     border-color: var(--oreui-accent-bright);
 }
+`}
 
 body .chat-input-area .ExEditor-qq-msg-editor,
 body .chat-input-area [contenteditable="true"] {

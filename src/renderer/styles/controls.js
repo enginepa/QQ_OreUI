@@ -220,6 +220,10 @@ body .q-search:focus-within {
 /* ==================== OreUI 下拉菜单 & 右键菜单 ==================== */
 body .q-pulldown-menu-button {
     border-radius: 0 !important;
+    min-height: 32px;
+    padding: 5px 10px 9px 10px !important;
+    box-sizing: border-box;
+    align-items: center;
     background-color: var(--oreui-secondary-bg) !important;
     border: 2px solid var(--oreui-border-outer) !important;
     color: var(--oreui-secondary-text) !important;
@@ -228,9 +232,17 @@ body .q-pulldown-menu-button {
         inset 2px 2px rgba(255, 255, 255, 0.6) !important;
 }
 
-body .q-pulldown-menu-button .content,
-body .q-pulldown-menu-button .icon {
-    color: var(--oreui-secondary-text) !important;
+body .q-pulldown-menu-button .content {
+    color: #1E1E1F !important;
+}
+
+body .q-pulldown-menu-button .icon,
+body .q-pulldown-menu-button .icon svg,
+body .q-pulldown-menu-button .q-svg-icon,
+body .q-pulldown-menu-button .q-icon {
+    color: #1E1E1F !important;
+    fill: #1E1E1F !important;
+    top: 0 !important;
 }
 
 body .q-pulldown-menu .q-pulldown-menu-wrapper,
@@ -320,6 +332,24 @@ body .q-badge-num,
 body .q-badge-text {
     font-family: var(--oreui-font-display);
     border: 1px solid var(--oreui-border-outer);
+}
+
+body .q-badge-dot {
+    border-radius: 0 !important;
+    border: 1px solid var(--oreui-border-outer);
+}
+
+body .icon-item,
+body .icon-item:before {
+    border-radius: 0 !important;
+}
+
+body .avatar,
+body .avatar > img,
+body .avatar-span > .avatar,
+body .online-avatar,
+body .online-avatar > img {
+    border-radius: 2px !important;
 }
 
 /* ==================== 通用窗口标题栏控制按钮 (.window-control-area) ==================== */

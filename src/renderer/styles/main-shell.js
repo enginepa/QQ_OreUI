@@ -5,7 +5,7 @@
  */
 
 /**
- * 主窗口壳层、标题栏、左侧导航栏与会话列表 OreUI 化样式（仅注入 kinds: ['main']）。
+ * 主窗口与会话窗口壳层、标题栏、左侧导航栏与会话列表 OreUI 化样式（注入 kinds: ['main', 'chat']）。
  * @param {import('../../shared/defaults.js').DEFAULT_CONFIG} config
  * @returns {string}
  */
@@ -76,6 +76,12 @@ body .sidebar-promo {
     transition: background-color 0.08s ease, border-color 0.08s ease;
 }
 
+body .func-menu .func-menu__item .icon-item:before,
+body .nav .nav-item .icon-item:before {
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
 body .nav .nav-item:hover,
 body .func-menu .func-menu__item:hover,
 body .sidebar-promo:hover {
@@ -125,12 +131,29 @@ body .recent-contact .contact-top {
     box-shadow: inset 0 1px var(--oreui-bevel-top);
 }
 
+body .contact-adder-btn,
+body .contact-adder-btn:hover:after,
+body .contact-adder-btn:active:after {
+    border-radius: 0 !important;
+}
+
+body .contact-adder-btn {
+    background-color: var(--oreui-bg-elevated) !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    box-shadow:
+        inset 0 -2px var(--oreui-bevel-bottom),
+        inset 1px 1px var(--oreui-specular-tl);
+}
+
 body .recent-contact .list-item,
 body .recent-contact .across-mode.list-item {
     border-bottom: 1px solid var(--oreui-divider);
 }
 
+body .list-item .list-item__container,
+body .list-item .list-item__container:before,
 body .list-item .list-item__container .list-item__content,
+body .list-item .list-item__container .list-item__content:before,
 body .list-item.list-item--rounded-style .list-item__container:before,
 body .across-mode.list-item:before {
     border-radius: 0 !important;

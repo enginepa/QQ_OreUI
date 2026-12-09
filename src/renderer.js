@@ -34,7 +34,7 @@ export default function onLoad() {
     const styleControls = dom.injectStyle('', { id: 'qq-oreui-controls' });
     const styleMainShell = dom.injectStyle('', {
         id: 'qq-oreui-main-shell',
-        kinds: ['main'],
+        kinds: ['main', 'chat'],
     });
     const styleChat = dom.injectStyle('', {
         id: 'qq-oreui-chat',

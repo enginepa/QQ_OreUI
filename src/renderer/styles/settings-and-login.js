@@ -280,6 +280,12 @@ body .setting-item-title {
 }
 
 body .setting-item-group,
+body .setting-main .chat-page,
+body .setting-main .panel-main,
+body .setting-main .personalized-page,
+body .setting-main .topbar-tools-page,
+body .setting-main .screen-shot,
+body .setting-main .appearance-theme,
 body .group-msg-container,
 body .sidebar-notify .notify-list,
 body .service-notify-list {
@@ -289,6 +295,11 @@ body .service-notify-list {
     box-shadow:
         inset 0 2px var(--oreui-specular-tl),
         inset 0 -2px var(--oreui-bevel-bottom);
+}
+
+body .appearance-item,
+body .appearance-item-img {
+    border-radius: 0 !important;
 }
 
 body .setting-item-group > .setting-item {

@@ -204,6 +204,14 @@ export function registerOreUISettingsPage(configStore, assetManager) {
                             }),
                         }),
                         row({
+                            title: '输入框内嵌发送按钮',
+                            tip: '将底部的关闭与发送按钮融合进 OreUI 输入凹槽右下角，消除下方空白条',
+                            tail: toggle({
+                                checked: cfg.embeddedSendButtons,
+                                onChange: (embeddedSendButtons) => void patchAndToast({ embeddedSendButtons }),
+                            }),
+                        }),
+                        row({
                             title: 'QQ 设置与 CloverNT 面板',
                             tip: '使 QQ 设置页和 CloverNT 插件设置面板保持统一 OreUI 卡片风格',
                             tail: toggle({
