@@ -5,7 +5,7 @@
 ## 原作者署名与开源协议
 
 - **插件作者**：**Engine**
-- **移植参考上游项目**：[Spectrollay-OreUI/OreUI](https://github.com/Spectrollay-OreUI/OreUI)
+- **移植参考上游项目**：[Spectrollay-OreUI/CoreUI](https://github.com/Spectrollay-OreUI/CoreUI)
 - **原作者**：**Spectrollay**
 - **开源协议**：**MIT License**（`Copyright (c) 2023 Spectrollay`）
 - **设计理念来源**：Mojang Studios（[Mojang/ore-ui](https://github.com/Mojang/ore-ui)）

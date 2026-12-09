@@ -4,13 +4,13 @@
   "format": "esm",
   "version": "0.2.3",
   "author": "Engine (Based on Spectrollay/OreUI)",
-  "description": "将 Minecraft OreUI 视觉风格、像素字体与交互组件移植到桌面端 QQNT。基于 Spectrollay 的 OreUI (https://github.com/Spectrollay-OreUI/OreUI, MIT License) 与 Mojang/ore-ui 设计理念构建。",
+  "description": "将 Minecraft OreUI 视觉风格、像素字体与交互组件移植到桌面端 QQNT。基于 Spectrollay 的 OreUI (https://github.com/Spectrollay-OreUI/CoreUI, MIT License) 与 Mojang/ore-ui 设计理念构建。",
   "logo": "assets/images/logo.png",
   "entry": "src/main.js",
   "rendererEntry": "src/renderer.js",
   "extraInfo": {
     "upstreamAuthor": "Spectrollay",
-    "upstreamRepository": "https://github.com/Spectrollay-OreUI/OreUI",
+    "upstreamRepository": "https://github.com/Spectrollay-OreUI/CoreUI",
     "license": "MIT",
     "designOrigin": "Mojang/ore-ui"
   }

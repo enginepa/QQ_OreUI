@@ -3,7 +3,7 @@
 ## 1. OreUI (WebUI 实现蓝本与部分字体/图标/音效资源)
 
 - **原作者**：Spectrollay
-- **上游仓库**：https://github.com/Spectrollay-OreUI/OreUI
+- **上游仓库**：https://github.com/Spectrollay-OreUI/CoreUI
 - **开源协议**：MIT License
 
 ```text
@@ -30,7 +30,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-> 注：上游 `Spectrollay-OreUI/OreUI` 部分源码文件头部同时保留了 `Copyright © 2020. Spectrollay` 声明，本插件移植版本一并完整保留并遵从 MIT 协议。
+> 注：上游 `Spectrollay-OreUI/CoreUI` 部分源码文件头部同时保留了 `Copyright © 2020. Spectrollay` 声明，本插件移植版本一并完整保留并遵从 MIT 协议。
 
 ## 2. OreUI 设计理念来源
 

@@ -184,6 +184,6 @@
 ### 原作者署名与开源协议
 
 - **OreUI WebUI 原作者**：**Spectrollay**
-- **上游参考仓库**：<https://github.com/Spectrollay-OreUI/OreUI>
+- **上游参考仓库**：<https://github.com/Spectrollay-OreUI/CoreUI>
 - **开源协议**：**MIT License**（`Copyright (c) 2023 Spectrollay`）
 - **设计理念来源**：Mojang Studios（[Mojang/ore-ui](https://github.com/Mojang/ore-ui)）

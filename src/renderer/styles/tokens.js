@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2026 Engine
- * Based on Spectrollay-OreUI/OreUI (https://github.com/Spectrollay-OreUI/OreUI)
+ * Based on Spectrollay-OreUI/CoreUI (https://github.com/Spectrollay-OreUI/CoreUI)
  * Copyright (c) 2023 Spectrollay - MIT License
  */
 

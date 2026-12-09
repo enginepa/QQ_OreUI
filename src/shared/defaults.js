@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2026 Engine
- * Based on Spectrollay-OreUI/OreUI (https://github.com/Spectrollay-OreUI/OreUI)
+ * Based on Spectrollay-OreUI/CoreUI (https://github.com/Spectrollay-OreUI/CoreUI)
  * Copyright (c) 2023 Spectrollay - MIT License
  */
 
@@ -12,7 +12,7 @@ export const UPSTREAM_META = Object.freeze({
     pluginAuthor: 'Engine',
     version: '0.2.3',
     upstreamAuthor: 'Spectrollay',
-    upstreamRepo: 'https://github.com/Spectrollay-OreUI/OreUI',
+    upstreamRepo: 'https://github.com/Spectrollay-OreUI/CoreUI',
     licenseName: 'MIT License',
     copyright: 'Copyright (c) 2023 Spectrollay',
     designOrigin: 'Mojang Studios (Mojang/ore-ui)',
