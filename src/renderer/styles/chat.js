@@ -278,6 +278,10 @@ body .func-bar-native .bar-icon.separate-hover.open .arrow:before {
 
 ${config.embeddedSendButtons ? `
 body .chat-input-area .msg-input {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
     width: calc(100% - 24px) !important;
     max-width: calc(100% - 24px) !important;
     box-sizing: border-box !important;
@@ -309,6 +313,10 @@ body .chat-input-area:has(.msg-input:focus-within) .operation {
 }
 ` : `
 body .chat-input-area .msg-input {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
     width: calc(100% - 24px) !important;
     max-width: calc(100% - 24px) !important;
     box-sizing: border-box !important;
@@ -331,13 +339,32 @@ body .chat-input-area [contenteditable="true"] {
     color: var(--oreui-text-primary);
 }
 
-body .chat-input-area .ExEditor-qq-msg-editor {
+body .chat-input-area .msg-input div:has(.ExEditor-qq-msg-editor),
+body .chat-input-area .msg-input .qq-msg-editor__root,
+body .chat-input-area .msg-input .qq-msg-editor,
+body .chat-input-area .msg-input .qq-editor,
+body .chat-input-area .msg-input .ck-editor,
+body .chat-input-area .msg-input .ck-editor__main {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
     height: 100% !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+}
+
+body .chat-input-area .ExEditor-qq-msg-editor {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
     max-height: 100% !important;
     box-sizing: border-box !important;
     padding: 8px 10px 4px !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
+    cursor: text !important;
 }
 
 body .chat-input-area .ExEditor-qq-msg-editor.is-empty {

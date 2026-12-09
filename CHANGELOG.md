@@ -2,6 +2,12 @@
 
 本项目遵循 [语义化版本 (Semantic Versioning)](https://semver.org/lang/zh-CN/)。
 
+## [0.1.5] - 2026-12-09
+
+### 修复
+
+- **修复聊天输入框中间区域无法点击激活的问题**：此前仅为最内层 `.ExEditor-qq-msg-editor` 设置了 `height: 100%`，而外层包裹的 `.qq-msg-editor__root`、`.qq-msg-editor` 等中间容器高度仍随内容收缩（仅约一行高度），导致输入框中部出现点击盲区。现为 `.msg-input` 及所有中间编辑器包装容器补全 `display: flex; flex-direction: column; flex: 1 1 auto; height: 100%` 伸缩链与 `cursor: text`，使整个输入框区域（上、中、下）均可点击聚焦输入，同时保持未输入时不出现滚动条。
+
 ## [0.1.4] - 2026-12-09
 
 基于用户深度交互反馈（`/grill-me`）与 8 张实机细节截图的全面一致性打磨，同时将插件署名统一为 **Engine**。
