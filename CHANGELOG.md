@@ -2,6 +2,20 @@
 
 本项目遵循 [语义化版本 (Semantic Versioning)](https://semver.org/lang/zh-CN/)。
 
+## [0.1.3] - 2026-12-09
+
+基于实机近景截图反馈的可读性增强、滚动条精简与越界/圆角残余修复。
+
+### 修复与优化
+
+- **正文与次要文字可读性全面提升**：默认正文字体不再混用 `OreUI Noto Bold`（改为系统无衬线 `Segoe UI / Microsoft YaHei`），小号时间戳 `.secondary-info` 与 `.send-time` 启用清晰正文字体与等宽数字对齐（`tabular-nums`）；同时显著提亮深色模式次要文字（`#E6E8EB` / `#C8CACF`）与禁用态发送按钮可读性。
+- **消除双滚动条与右侧遮挡**：尊重 QQNT 虚拟列表 `.scroll-view--hide-scrollbar` 与 `.v-list-area` 对原生滚动条的隐藏，直接接管 `.v-scrollbar-thumb` 为 `8px` OreUI 像素滑块并将 `.v-scrollbar-track` 及原生滚动条轨道设为透明 `8px` 窄轨，彻底消除并排双滚动条及对时间戳 `17:04` 的裁切。
+- **消除未输入状态输入框滑动条**：移除 `.msg-input` 额外内边距并将滚动与内边距移至 `.ExEditor-qq-msg-editor`，对 `.ExEditor-qq-msg-editor.is-empty` 显式隐藏滚动条，未输入文字时不再出现多余滑块。
+- **修复多处悬停越界、表情面板与圆角残余**：
+  - 接管 `.sticker-panel`、`.tabs-container-item`、`.qqface-item` 等表情面板元素为方正 OreUI 像素风；
+  - 统一修复工具栏与聊天顶栏 `.func-bar-native .bar-icon`（含 `.separate-hover .arrow:before` 与 `...` 更多按钮 `:not(.separate-hover):before`）的内嵌悬停框，去除圆角与越界阴影；
+  - 补全现代会话列表 `.recent-contact-item .item__content:before` 与 `.list-item--rounded-style .list-item__container:before` 的方正悬停态。
+
 ## [0.1.2] - 2026-12-09
 
 基于 10 张桌面端 QQNT 实机截图反馈的全面排版与细节打磨，并新增输入框内嵌发送按钮布局。

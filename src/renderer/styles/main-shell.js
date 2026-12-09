@@ -122,6 +122,11 @@ body .sidebar .beta-text {
 body .two-col-layout .two-col-layout__aside {
     background-color: var(--oreui-bg-list) !important;
     border-right: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    border-radius: 0 !important;
+}
+
+body .two-col-layout .two-col-layout__main {
+    border-radius: 0 !important;
 }
 
 body .contact-top,
@@ -150,29 +155,37 @@ body .recent-contact .across-mode.list-item {
     border-bottom: 1px solid var(--oreui-divider);
 }
 
+body .list-item--rounded-style .list-item__container:before,
 body .list-item .list-item__container,
 body .list-item .list-item__container:before,
 body .list-item .list-item__container .list-item__content,
 body .list-item .list-item__container .list-item__content:before,
-body .list-item.list-item--rounded-style .list-item__container:before,
-body .across-mode.list-item:before {
+body .across-mode.list-item:before,
+body .recent-contact-item .item__content,
+body .recent-contact-item .item__content:before,
+body .recent-contact-item .item__content:after {
     border-radius: 0 !important;
     transition: background-color 0.08s ease;
 }
 
 body .list-item .list-item__container .list-item__content:hover,
-body .across-mode.list-item:hover:before {
+body .list-item--rounded-style .list-item__container:hover:before,
+body .across-mode.list-item:hover:before,
+body .recent-contact-item:hover .item__content:before {
     background: var(--oreui-bg-hover) !important;
 }
 
 body .list-item .list-item__container .list-item__content:active,
-body .across-mode.list-item:active:before {
+body .list-item--rounded-style .list-item__container:active:before,
+body .across-mode.list-item:active:before,
+body .recent-contact-item:active .item__content:before {
     background: var(--oreui-bg-pressed) !important;
 }
 
 body .across-mode.list-item--selected:before,
 body .list-item--selected .list-item__content,
-body .list-item .list-item__container .list-item__content.active {
+body .list-item .list-item__container .list-item__content.active,
+body .recent-contact-item.recent-contact-item--selected .item__content:before {
     background: var(--oreui-bg-active) !important;
     box-shadow:
         inset 4px 0 0 var(--oreui-accent-bright),
@@ -182,21 +195,28 @@ body .list-item .list-item__container .list-item__content.active {
 
 body .list-item .list-item__avatar .avatar,
 body .list-item .list-item__avatar .avatar img,
-body .list-item .list-item__avatar img {
+body .list-item .list-item__avatar img,
+body .recent-contact-item .item__avatar .avatar,
+body .recent-contact-item .item__avatar .avatar img,
+body .recent-contact-item .item__avatar img {
     border-radius: 2px !important;
 }
 
-body .list-item .list-item__avatar .avatar {
+body .list-item .list-item__avatar .avatar,
+body .recent-contact-item .item__avatar .avatar {
     border: 2px solid var(--oreui-border-outer) !important;
     overflow: hidden;
 }
 
-body .list-item .list-item__title .main-info {
+body .list-item .list-item__title .main-info,
+body .recent-contact-item .item__title .main-info {
     font-weight: 600;
 }
 
-body .list-item .list-item__title .secondary-info {
-    font-family: var(--oreui-font-sub);
+body .list-item .list-item__title .secondary-info,
+body .recent-contact-item .item__title .secondary-info {
+    font-family: var(--oreui-font-ui);
+    font-variant-numeric: tabular-nums;
     color: var(--oreui-text-muted);
 }
 

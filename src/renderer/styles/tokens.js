@@ -51,8 +51,8 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --oreui-bg-input: #242425;
 
     --oreui-text-primary: #FFFFFF;
-    --oreui-text-secondary: #D0D1D4;
-    --oreui-text-muted: #B1B2B5;
+    --oreui-text-secondary: #E6E8EB;
+    --oreui-text-muted: #C8CACF;
     --oreui-icon-primary: #FFFFFF;
     --oreui-icon-secondary: #D0D1D4;
 
@@ -108,19 +108,19 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --fill_standard_secondary: rgba(255, 255, 255, 0.08);
 
     --text_primary: #FFFFFF;
-    --text_primary_light: #D0D1D4;
-    --text_secondary: #D0D1D4;
-    --text_secondary_01: #B1B2B5;
-    --text_secondary_02: #8C8D90;
-    --text_tertiary: #8C8D90;
-    --on_bg_text: #B1B2B5;
+    --text_primary_light: #E6E8EB;
+    --text_secondary: #DCDDE0;
+    --text_secondary_01: #C8CACF;
+    --text_secondary_02: #B0B2B8;
+    --text_tertiary: #B0B2B8;
+    --on_bg_text: #C8CACF;
     --text_white: #FFFFFF;
     --text_link: ${accent.bright};
 
     --icon_primary: #FFFFFF;
     --icon_secondary: #D0D1D4;
-    --icon_secondary_01: #B1B2B5;
-    --icon_tertiary: #8C8D90;
+    --icon_secondary_01: #C8CACF;
+    --icon_tertiary: #A8AAAF;
     --icon_white: #FFFFFF;
 
     --border_standard: #48494A;
@@ -323,15 +323,13 @@ export function buildTokensCss(config) {
         : { width: '2px', shadow: '4px', bevel: '3px' };
 
     const fontDisplay = config.pixelFonts
-        ? "'OreUI Ten', 'OreUI Seven', 'OreUI Noto Bold', 'Microsoft YaHei', sans-serif"
+        ? "'OreUI Ten', 'OreUI Seven', 'Segoe UI', 'Microsoft YaHei', sans-serif"
         : "'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif";
     const fontSub = config.pixelFonts
-        ? "'OreUI Seven', 'OreUI Five', 'OreUI Noto Bold', 'Microsoft YaHei', sans-serif"
+        ? "'OreUI Seven', 'OreUI Five', 'Segoe UI', 'Microsoft YaHei', sans-serif"
         : "'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif";
-    const fontUi = config.pixelFonts
-        ? (config.pixelFontForBody
-            ? "'OreUI Five', 'OreUI Seven', 'Microsoft YaHei', sans-serif"
-            : "'OreUI Noto Bold', 'Segoe UI', 'Microsoft YaHei', sans-serif")
+    const fontUi = (config.pixelFonts && config.pixelFontForBody)
+        ? "'OreUI Five', 'OreUI Seven', 'Microsoft YaHei', sans-serif"
         : "'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif";
 
     const commonVars = `

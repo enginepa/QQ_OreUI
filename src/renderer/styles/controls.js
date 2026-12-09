@@ -376,38 +376,70 @@ body .window-control-area > div.close:active {
 }
 
 /* ==================== OreUI 像素风滚动条 ==================== */
-body .scrollbar-hover::-webkit-scrollbar,
-body .q-scroll-view::-webkit-scrollbar,
-body .setting-main .wrapper::-webkit-scrollbar,
-body .clovernt-panel::-webkit-scrollbar {
-    display: block !important;
-    width: 12px !important;
-    background: transparent;
+/* 保留 QQNT 虚拟列表对原生滚动条的隐藏，避免与 .v-scrollbar-thumb 叠加形成双滚动条 */
+body .q-scroll-view.scroll-view--hide-scrollbar::-webkit-scrollbar,
+body .v-list-area::-webkit-scrollbar,
+body .v-list-area .q-scroll-view::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
 }
 
-body .scrollbar-hover::-webkit-scrollbar-track,
-body .q-scroll-view::-webkit-scrollbar-track,
-body .setting-main .wrapper::-webkit-scrollbar-track,
-body .clovernt-panel::-webkit-scrollbar-track {
-    background-color: rgba(88, 88, 90, 0.35);
-    border-left: 2px solid transparent;
-    border-right: 2px solid transparent;
+/* 接管 QQNT 虚拟列表自定义滚动条 (.v-scrollbar-track / .v-scrollbar-thumb) */
+body .v-scrollbar-track {
+    width: 8px !important;
+    background: transparent !important;
 }
 
-body .scrollbar-hover::-webkit-scrollbar-thumb,
-body .q-scroll-view::-webkit-scrollbar-thumb,
-body .setting-main .wrapper::-webkit-scrollbar-thumb,
-body .clovernt-panel::-webkit-scrollbar-thumb {
+body .v-scrollbar-thumb {
+    width: 8px !important;
     border-radius: 0 !important;
-    background-color: #E6E8EB !important;
-    border: 2px solid #1E1E1F !important;
-    box-shadow: inset 0 -3px #58585A !important;
+    border: 1px solid #1E1E1F !important;
+    background-color: #D0D1D4 !important;
+    box-shadow: inset 0 -2px #58585A !important;
+    color: transparent !important;
 }
 
-body .scrollbar-hover::-webkit-scrollbar-thumb:hover,
-body .q-scroll-view::-webkit-scrollbar-thumb:hover,
+body .v-scrollbar-thumb:hover {
+    background-color: #FFFFFF !important;
+}
+
+/* 真正的原生滚动条容器：8px 窄轨 + 透明轨道，不强行 display: block 避免空内容或无溢出时常驻占位 */
+body .scrollbar-hover:not(.scroll-view--hide-scrollbar):not(.v-list-area)::-webkit-scrollbar,
+body .q-scroll-view:not(.scroll-view--hide-scrollbar)::-webkit-scrollbar,
+body .setting-main .wrapper::-webkit-scrollbar,
+body .clovernt-panel::-webkit-scrollbar,
+body .qqstickers::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+    background: transparent !important;
+}
+
+body .scrollbar-hover:not(.scroll-view--hide-scrollbar):not(.v-list-area)::-webkit-scrollbar-track,
+body .q-scroll-view:not(.scroll-view--hide-scrollbar)::-webkit-scrollbar-track,
+body .setting-main .wrapper::-webkit-scrollbar-track,
+body .clovernt-panel::-webkit-scrollbar-track,
+body .qqstickers::-webkit-scrollbar-track {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+body .scrollbar-hover:not(.scroll-view--hide-scrollbar):not(.v-list-area)::-webkit-scrollbar-thumb,
+body .q-scroll-view:not(.scroll-view--hide-scrollbar)::-webkit-scrollbar-thumb,
+body .setting-main .wrapper::-webkit-scrollbar-thumb,
+body .clovernt-panel::-webkit-scrollbar-thumb,
+body .qqstickers::-webkit-scrollbar-thumb {
+    border-radius: 0 !important;
+    background-color: #D0D1D4 !important;
+    border: 1px solid #1E1E1F !important;
+    box-shadow: inset 0 -2px #58585A !important;
+}
+
+body .scrollbar-hover:not(.scroll-view--hide-scrollbar):not(.v-list-area)::-webkit-scrollbar-thumb:hover,
+body .q-scroll-view:not(.scroll-view--hide-scrollbar)::-webkit-scrollbar-thumb:hover,
 body .setting-main .wrapper::-webkit-scrollbar-thumb:hover,
-body .clovernt-panel::-webkit-scrollbar-thumb:hover {
+body .clovernt-panel::-webkit-scrollbar-thumb:hover,
+body .qqstickers::-webkit-scrollbar-thumb:hover {
     background-color: #FFFFFF !important;
 }
 `;
