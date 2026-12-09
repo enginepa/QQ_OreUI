@@ -334,6 +334,7 @@ export function registerOreUISettingsPage(configStore, assetManager) {
                 });
 
                 creditsBox.append(
+                    createCreditRow('插件作者', UPSTREAM_META.pluginAuthor),
                     createCreditRow('OreUI WebUI 原作者', UPSTREAM_META.upstreamAuthor),
                     createCreditRow('上游参考仓库', repoLinkBtn),
                     createCreditRow('开源许可协议', `${UPSTREAM_META.licenseName} (${UPSTREAM_META.copyright})`),

@@ -44,6 +44,7 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --oreui-bg-list: #313233;
     --oreui-bg-chat: #262728;
     --oreui-bg-panel: #313233;
+    --oreui-bg-card: #3B3C3E;
     --oreui-bg-elevated: #48494A;
     --oreui-bg-hover: #58585A;
     --oreui-bg-active: #48494A;
@@ -58,7 +59,8 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
 
     --oreui-border-outer: #1E1E1F;
     --oreui-border-inner: #58585A;
-    --oreui-divider: #48494A;
+    --oreui-divider: #242425;
+    --oreui-divider-highlight: rgba(255, 255, 255, 0.08);
     --oreui-bevel-top: #5A5B5C;
     --oreui-bevel-bottom: #242425;
     --oreui-specular-tl: rgba(255, 255, 255, 0.22);
@@ -102,8 +104,8 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --bg_hover: #58585A;
     --bg_press: #242425;
 
-    --fill_light_primary: #48494A;
-    --fill_light_secondary: #313233;
+    --fill_light_primary: #3B3C3E;
+    --fill_light_secondary: #3B3C3E;
     --fill_standard_primary: #8C8D90;
     --fill_standard_secondary: rgba(255, 255, 255, 0.08);
 
@@ -123,11 +125,11 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --icon_tertiary: #A8AAAF;
     --icon_white: #FFFFFF;
 
-    --border_standard: #48494A;
+    --border_standard: #242425;
     --border_dark: #1E1E1F;
     --border_primary: ${borderCfg.width} solid #1E1E1F;
     --border_secondary: ${borderCfg.width} solid #58585A;
-    --border_light: #48494A;
+    --border_light: #2B2C2D;
 
     --overlay_hover: rgba(255, 255, 255, 0.10);
     --overlay_pressed: rgba(0, 0, 0, 0.28);
@@ -169,6 +171,9 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     /* CloverNT 设置面板覆写变量 */
     --clovernt-radius-card: 0px;
     --clovernt-radius-control: 0px;
+    --clovernt-radius-pill: 0px;
+    --clovernt-radius-toast: 0px;
+    --clovernt-radius-badge: 0px;
     --clovernt-ok-bg: rgba(60, 133, 39, 0.28);`;
     }
 
@@ -181,6 +186,7 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --oreui-bg-list: #E6E8EB;
     --oreui-bg-chat: #ECEEF0;
     --oreui-bg-panel: #E6E8EB;
+    --oreui-bg-card: #F4F6F9;
     --oreui-bg-elevated: #F4F6F9;
     --oreui-bg-hover: #D0D1D4;
     --oreui-bg-active: #FFFFFF;
@@ -196,6 +202,7 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     --oreui-border-outer: #1E1E1F;
     --oreui-border-inner: #8C8D90;
     --oreui-divider: #B1B2B5;
+    --oreui-divider-highlight: rgba(255, 255, 255, 0.85);
     --oreui-bevel-top: rgba(255, 255, 255, 0.85);
     --oreui-bevel-bottom: #8C8D90;
     --oreui-specular-tl: rgba(255, 255, 255, 0.78);
@@ -306,6 +313,9 @@ function buildThemeVarBlock(mode, accent, borderCfg) {
     /* CloverNT 设置面板覆写变量 */
     --clovernt-radius-card: 0px;
     --clovernt-radius-control: 0px;
+    --clovernt-radius-pill: 0px;
+    --clovernt-radius-toast: 0px;
+    --clovernt-radius-badge: 0px;
     --clovernt-ok-bg: rgba(60, 133, 39, 0.18);`;
 }
 

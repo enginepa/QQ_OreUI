@@ -275,6 +275,23 @@ body .nav-bar .nav-item-active:hover {
         inset 0 -2px var(--oreui-bevel-bottom) !important;
 }
 
+/* CloverNT 面板激活时，QQ 原生导航项（如“通用”）仍残留 .nav-item-active，压掉靠前的残留激活态，确保严格单选高亮 */
+body .nav-bar .nav-item.nav-item-active:has(~ .nav-item-active),
+body .nav-bar .nav-item.nav-item-active:has(~ * .nav-item-active),
+body .nav-bar *:has(> .nav-item-active):has(~ * .nav-item-active) > .nav-item-active,
+body .nav-bar *:has(> .nav-item-active):has(~ .nav-item-active) > .nav-item-active {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body .nav-bar .nav-item.nav-item-active:has(~ .nav-item-active) .icon,
+body .nav-bar .nav-item.nav-item-active:has(~ * .nav-item-active) .icon,
+body .nav-bar *:has(> .nav-item-active):has(~ * .nav-item-active) > .nav-item-active .icon,
+body .nav-bar *:has(> .nav-item-active):has(~ .nav-item-active) > .nav-item-active .icon {
+    color: var(--oreui-icon-primary) !important;
+}
+
 body .setting-item-title {
     font-family: var(--oreui-font-sub);
 }
@@ -291,7 +308,7 @@ body .sidebar-notify .notify-list,
 body .service-notify-list {
     border-radius: 0 !important;
     border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
-    background-color: var(--oreui-bg-elevated) !important;
+    background-color: var(--oreui-bg-card) !important;
     box-shadow:
         inset 0 2px var(--oreui-specular-tl),
         inset 0 -2px var(--oreui-bevel-bottom);
@@ -302,15 +319,33 @@ body .appearance-item-img {
     border-radius: 0 !important;
 }
 
-body .setting-item-group > .setting-item {
+body .setting-item-group > .setting-item:not(:last-child),
+body .setting-main .chat-page__item:not(:last-of-type),
+body .sidebar-notify .notify-list__item:not(:last-child),
+body .clovernt-panel .clovernt-card > .clovernt-row:not(:last-child) {
     border-bottom: 1px solid var(--oreui-divider) !important;
+    box-shadow: 0 1px 0 var(--oreui-divider-highlight);
 }
 
-body .setting-item-group > .setting-item:last-child {
+body .setting-item-group > .setting-item:last-child,
+body .setting-main .chat-page__item:last-of-type,
+body .sidebar-notify .notify-list__item:last-child,
+body .clovernt-panel .clovernt-card > .clovernt-row:last-child {
     border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+body .setting-item.setting-item + .setting-item:before {
+    background-color: var(--oreui-divider) !important;
+    box-shadow: 0 1px 0 var(--oreui-divider-highlight);
 }
 
 /* CloverNT 设置面板适配 */
+body .clovernt-panel,
+body .clovernt-panel * {
+    border-radius: 0 !important;
+}
+
 body .clovernt-panel .clovernt-group__title {
     font-family: var(--oreui-font-sub);
 }
@@ -318,7 +353,7 @@ body .clovernt-panel .clovernt-group__title {
 body .clovernt-panel .clovernt-card {
     border-radius: 0 !important;
     border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
-    background-color: var(--oreui-bg-elevated) !important;
+    background-color: var(--oreui-bg-card) !important;
     box-shadow:
         inset 0 2px var(--oreui-specular-tl),
         inset 0 -2px var(--oreui-bevel-bottom) !important;

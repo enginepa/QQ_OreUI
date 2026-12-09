@@ -68,6 +68,36 @@ body .online-avatar {
     overflow: hidden;
 }
 
+body .sidebar .func-menu .func-menu__item_wrap {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+
+body .sidebar .nav .nav-item:not(.nav-item-weather),
+body .sidebar .func-menu .func-menu__item {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    padding: 0 !important;
+    margin: 2px auto !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body .sidebar .func-menu .func-menu__item .icon-item,
+body .sidebar .nav .nav-item .icon-item {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
 body .nav .nav-item,
 body .func-menu .func-menu__item,
 body .sidebar-promo {

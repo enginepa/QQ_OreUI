@@ -420,5 +420,114 @@ body .chat-input-area .operation .send .send-msg {
     padding: 0 !important;
     line-height: 1;
 }
+
+/* ==================== 聊天右侧设置抽屉 (.side-panel) ==================== */
+body .side-panel {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-panel) !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    box-shadow:
+        inset 2px 2px var(--oreui-specular-tl),
+        0 6px 0 rgba(0, 0, 0, 0.38) !important;
+}
+
+body .side-panel .scroll-y::-webkit-scrollbar {
+    width: 8px !important;
+    background: transparent !important;
+}
+
+body .side-panel .scroll-y::-webkit-scrollbar-thumb {
+    border-radius: 0 !important;
+    background-color: #D0D1D4 !important;
+    border: 1px solid #1E1E1F !important;
+    box-shadow: inset 0 -2px #58585A !important;
+}
+
+body .side-panel .panel-content .set-top,
+body .side-panel .panel-content .set-disturb,
+body .side-panel .panel-content .set-block,
+body .side-panel .panel-content .radius,
+body .side-panel .panel-content .switch-set,
+body .side-panel .panel-content .file-section .transmission-list,
+body .side-panel .panel-content .file-section .auto-download,
+body .side-panel .panel-content .q-list-item,
+body .side-panel .group-profile-card,
+body .side-panel .group-member-card,
+body .side-panel .input-field .input-container,
+body .side-panel .group-qrcode-card {
+    border-radius: 0 !important;
+}
+
+body .side-panel .panel-content .set-top,
+body .side-panel .panel-content .set-disturb,
+body .side-panel .panel-content .set-block,
+body .side-panel .panel-content .file-section .transmission-list,
+body .side-panel .panel-content .file-section .auto-download,
+body .side-panel .group-profile-card,
+body .side-panel .group-member-card {
+    background-color: var(--oreui-bg-card) !important;
+}
+
+body .side-panel .panel-content .set-disturb:before,
+body .side-panel .panel-content .file-section .auto-download:before {
+    background-color: var(--oreui-divider) !important;
+    box-shadow: 0 1px 0 var(--oreui-divider-highlight);
+}
+
+/* 常规抽屉操作按钮（删除聊天记录）：深岩灰暗色 OreUI 按钮 */
+body .side-panel .panel-content .delete-chat-history,
+body .panel-content .q-button.delete-chat-history {
+    border-radius: 0 !important;
+    background-color: var(--oreui-bg-card) !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    color: var(--oreui-text-primary) !important;
+    box-shadow:
+        inset 0 -3px var(--oreui-bevel-bottom),
+        inset 2px 2px var(--oreui-specular-tl) !important;
+    padding-bottom: 4px !important;
+}
+
+body .side-panel .panel-content .delete-chat-history:hover,
+body .panel-content .q-button.delete-chat-history:hover {
+    background-color: var(--oreui-bg-hover) !important;
+}
+
+body .side-panel .panel-content .delete-chat-history:active,
+body .panel-content .q-button.delete-chat-history:active {
+    background-color: var(--oreui-bg-pressed) !important;
+    transform: translateY(2px);
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.16) !important;
+}
+
+/* 高危操作按钮（删除好友 / 退出群聊）：OreUI 经典红砖危险按钮 */
+body .side-panel .warn-button,
+body .q-button.warn-button,
+body .q-button--secondary.warn-button {
+    border-radius: 0 !important;
+    background-color: #CA3636 !important;
+    border: var(--oreui-border-width) solid var(--oreui-border-outer) !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    padding-bottom: calc(5px + var(--oreui-shadow-depth) / 2);
+    box-shadow:
+        inset 0 calc(-1 * var(--oreui-shadow-depth)) #AD1D1D,
+        inset 2px 2px rgba(255, 255, 255, 0.25),
+        inset -2px calc(-1 * var(--oreui-shadow-depth) - 2px) rgba(255, 255, 255, 0.14) !important;
+}
+
+body .side-panel .warn-button:hover,
+body .q-button.warn-button:hover,
+body .q-button--secondary.warn-button:hover {
+    background-color: #C02D2D !important;
+    color: #FFFFFF !important;
+}
+
+body .side-panel .warn-button:active,
+body .q-button.warn-button:active,
+body .q-button--secondary.warn-button:active {
+    background-color: #AD1D1D !important;
+    transform: translateY(2px);
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.28) !important;
+}
 `;
 }

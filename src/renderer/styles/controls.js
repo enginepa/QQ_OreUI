@@ -311,6 +311,28 @@ body .q-toast-item {
     backdrop-filter: none !important;
 }
 
+body [class*="clovernt-toast"],
+body [class*="clovernt-toast"] *,
+body [class*="clover-toast"],
+body [class*="clover-toast"] * {
+    border-radius: 0 !important;
+}
+
+body .clovernt-toast:not(:has([class*="clovernt-toast"])),
+body [class*="clovernt-toast__item"],
+body [class*="clovernt-toast-item"],
+body [class*="clovernt-toast"] > [class*="clovernt-toast"],
+body .clover-toast:not(:has([class*="clover-toast"])) {
+    border-radius: 0 !important;
+    background-color: #1F1F1F !important;
+    color: #FFFFFF !important;
+    border: 2px solid #000000 !important;
+    box-shadow:
+        inset 2px 2px rgba(255, 255, 255, 0.16),
+        0 4px 0 rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: none !important;
+}
+
 body .q-tooltips__content,
 body .q-tooltips-v2,
 body .sidebar-tooltips__content {
@@ -336,7 +358,7 @@ body .q-badge-text {
 
 body .q-badge-dot {
     border-radius: 0 !important;
-    border: 1px solid var(--oreui-border-outer);
+    border: none !important;
 }
 
 body .icon-item,
