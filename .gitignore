@@ -1,0 +1,30 @@
+# 只读参考目录（严禁纳入版本控制）
+_ref/
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+out/
+.cache/
+coverage/
+
+# CloverNT 运行时状态与日志
+.disabled
+*.log
+logs/
+
+# 编辑器与 IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 环境变量与系统垃圾文件
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
