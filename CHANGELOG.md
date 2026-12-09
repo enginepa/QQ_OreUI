@@ -2,6 +2,14 @@
 
 本项目遵循 [语义化版本 (Semantic Versioning)](https://semver.org/lang/zh-CN/)。
 
+## [0.2.2] - 2026-12-09
+
+### 修复与优化
+
+- **修复左侧栏左下角「更多」图标黄色感叹号角标位置与尺寸**：
+  - 将 `.func-menu-more-component` 与 `.sidebar-more-wrapper` 恢复为占满 `36×36px` 按钮宽高的定位基准容器，避免因 `.icon-item { padding: 0 }` 塌缩为 `20×20px`；
+  - 将 `.sidebar-conflict-reminder-icon`（及内部 `svg`）规范为 `12×12px` 并固定在按钮右上角（`top: 2px; right: 2px;`），同时收紧 `.update-badge .q-badge-sub` 偏移并将 `.pin-tips:before` 去圆角，不再压住「三条杠」图标主体。
+
 ## [0.2.1] - 2026-12-09
 
 针对 v0.2.0 实际运行截图反馈的 4 处细节观感与布局违和进行专项打磨与修复。

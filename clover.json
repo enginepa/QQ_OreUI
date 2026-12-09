@@ -2,7 +2,7 @@
   "name": "QQ_OreUI",
   "type": "js",
   "format": "esm",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": "Engine (Based on Spectrollay/OreUI)",
   "description": "将 Minecraft OreUI 视觉风格、像素字体与交互组件移植到桌面端 QQNT。基于 Spectrollay 的 OreUI (https://github.com/Spectrollay-OreUI/OreUI, MIT License) 与 Mojang/ore-ui 设计理念构建。",
   "logo": "assets/images/logo.png",

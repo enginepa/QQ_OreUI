@@ -102,6 +102,43 @@ body .sidebar .item-mail__activator-wrapper {
     padding: 0 !important;
 }
 
+body .sidebar .func-menu-more-component,
+body .sidebar .func-menu-more-component .sidebar-more-wrapper {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+}
+
+body .sidebar .func-menu-more-component .sidebar-conflict-reminder-icon {
+    top: 2px !important;
+    right: 2px !important;
+    width: 12px !important;
+    height: 12px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: none;
+}
+
+body .sidebar .func-menu-more-component .sidebar-conflict-reminder-icon svg {
+    width: 12px !important;
+    height: 12px !important;
+}
+
+body .sidebar .func-menu-more-component .update-badge .q-badge-sub {
+    top: 3px !important;
+    right: 3px !important;
+}
+
+body .sidebar .sidebar__lower .func-menu__item.pin-tips:before {
+    border-radius: 0 !important;
+}
+
 body .sidebar .item-mail__badge .q-badge-sub {
     right: -4px !important;
     top: -4px !important;
